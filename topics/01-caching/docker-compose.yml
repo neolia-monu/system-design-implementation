@@ -1,0 +1,52 @@
+services:
+  postgres:
+    image: docker.io/library/postgres:16-alpine
+    container_name: sd-caching-postgres
+    environment:
+      POSTGRES_DB: caching_lab
+      POSTGRES_USER: caching_user
+      POSTGRES_PASSWORD: caching_pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./infra/postgres/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U caching_user -d caching_lab"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+    restart: unless-stopped
+
+  redis:
+    image: docker.io/library/redis:7.4-alpine
+    container_name: sd-caching-redis
+    command: ["redis-server", "/usr/local/etc/redis/redis.conf"]
+    ports:
+      - "6379:6379"
+    volumes:
+      - ./infra/redis/redis.conf:/usr/local/etc/redis/redis.conf:ro
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 3s
+    restart: unless-stopped
+
+  redisinsight:
+    image: docker.io/redis/redisinsight:latest
+    container_name: sd-caching-redisinsight
+    profiles: ["ui"]
+    ports:
+      - "5540:5540"
+    depends_on:
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  redis_data:

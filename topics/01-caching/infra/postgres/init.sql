@@ -1,0 +1,62 @@
+-- Idempotent schema and seed data for the 01-caching system design lab.
+-- Mounted into PostgreSQL's /docker-entrypoint-initdb.d/01-init.sql.
+
+CREATE TABLE IF NOT EXISTS products (
+    id          BIGSERIAL PRIMARY KEY,
+    sku         VARCHAR(32) UNIQUE NOT NULL,
+    name        VARCHAR(150) NOT NULL,
+    category    VARCHAR(64) NOT NULL,
+    description TEXT NOT NULL,
+    price       NUMERIC(10,2) NOT NULL,
+    stock       INTEGER NOT NULL,
+    updated_at  TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT NOW()
+);
+
+INSERT INTO products (sku, name, category, description, price, stock)
+VALUES
+    ('SYS-DB-01', 'Distributed SQL Engine', 'Databases',
+     'Horizontally scalable ACID relational database with Raft-based replication and automatic shard rebalancing.',
+     1499.00, 18),
+    ('SYS-DB-02', 'Time-Series Metrics Store', 'Databases',
+     'High-ingestion columnar engine optimized for high-cardinality telemetry, downsampling, and retention policies.',
+     649.00, 42),
+    ('SYS-CA-01', 'In-Memory KV Cache Cluster', 'Caching',
+     'Sub-millisecond key-value cluster supporting LRU/LFU eviction, active expiration, and pub/sub invalidation.',
+     499.00, 65),
+    ('SYS-CA-02', 'Edge CDN Caching Node', 'Caching',
+     'Geo-distributed HTTP reverse proxy cache with stale-while-revalidate headers and instant surrogate-key purge.',
+     399.00, 50),
+    ('SYS-NW-01', 'L7 Adaptive Load Balancer', 'Networking',
+     'Application-layer router with least-latency balancing, circuit breaking, TLS termination, and outlier detection.',
+     799.00, 27),
+    ('SYS-NW-02', 'Service Mesh Sidecar Proxy', 'Networking',
+     'Lightweight Envoy-compatible data plane providing retries, timeouts, traffic splitting, and observability hooks.',
+     299.00, 120),
+    ('SYS-MQ-01', 'Partitioned Event Streaming Broker', 'Messaging',
+     'Append-only distributed commit log supporting consumer groups, replayable offsets, and configurable durability.',
+     899.00, 31),
+    ('SYS-MQ-02', 'Dead-Letter Task Queue Worker', 'Messaging',
+     'Asynchronous job runner featuring exponential backoff, visibility timeouts, idempotency keys, and DLQ inspection.',
+     249.00, 94),
+    ('SYS-CP-01', 'Stateless Autoscaling Compute Pool', 'Compute',
+     'Containerized worker fleet that scales horizontally on CPU, queue depth, or custom request-rate SLO metrics.',
+     1199.00, 22),
+    ('SYS-CP-02', 'Distributed Workflow Orchestrator', 'Compute',
+     'Durable execution engine coordinating multi-step sagas, compensating transactions, and timer-driven retries.',
+     949.00, 19),
+    ('SYS-OB-01', 'OpenTelemetry Trace Collector', 'Observability',
+     'Unified telemetry pipeline ingesting distributed traces, spans, and metrics with tail-based sampling rules.',
+     549.00, 58),
+    ('SYS-OB-02', 'Real-Time Anomaly Alerting Engine', 'Observability',
+     'Streaming evaluation engine triggering multi-window burn-rate alerts with deduplication and escalation routing.',
+     449.00, 46),
+    ('SYS-SC-01', 'Zero-Trust Mutual TLS Gateway', 'Security',
+     'Identity-aware ingress gateway enforcing short-lived X.509 certificates, RBAC policies, and rate limits.',
+     1099.00, 15),
+    ('SYS-ST-01', 'Erasure-Coded Object Store', 'Storage',
+     'S3-compatible immutable blob store delivering eleven-nines durability via Reed-Solomon coding across fault domains.',
+     1299.00, 24),
+    ('SYS-ST-02', 'NVMe Write-Ahead Log Array', 'Storage',
+     'Low-latency persistent journal array engineered for sequential fsync throughput and deterministic tail latencies.',
+     1799.00, 11)
+ON CONFLICT (sku) DO NOTHING;
