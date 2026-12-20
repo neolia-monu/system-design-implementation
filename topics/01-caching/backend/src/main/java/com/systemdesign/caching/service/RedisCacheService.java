@@ -1,8 +1,8 @@
 package com.systemdesign.caching.service;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.JacksonException;
+import tools.jackson.core.type.TypeReference;
+import tools.jackson.databind.ObjectMapper;
 import com.systemdesign.caching.dto.CacheKeyInfo;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -94,7 +94,7 @@ public class RedisCacheService {
             metricsService.recordRedisOp();
             metricsService.recordCommand("REDIS", "SETEX " + key + " " + Math.max(1, ttlSeconds) + "s", "OK (" + json.getBytes(StandardCharsets.UTF_8).length + "B)", ms);
             return ms;
-        } catch (JsonProcessingException ex) {
+        } catch (JacksonException ex) {
             double ms = elapsedMs(start);
             log.error("Failed to serialize value for Redis key {}: {}", key, ex.getMessage());
             metricsService.recordCommand("SYSTEM", "SERIALIZE " + key, "ERROR", ms);
@@ -307,7 +307,7 @@ public class RedisCacheService {
     public <T> Optional<T> deserialize(String json, Class<T> targetType) {
         try {
             return Optional.ofNullable(objectMapper.readValue(json, targetType));
-        } catch (JsonProcessingException ex) {
+        } catch (JacksonException ex) {
             log.warn("Failed to deserialize JSON into {}: {}", targetType.getSimpleName(), ex.getMessage());
             return Optional.empty();
         }
@@ -316,7 +316,7 @@ public class RedisCacheService {
     public <T> Optional<T> deserialize(String json, TypeReference<T> typeRef) {
         try {
             return Optional.ofNullable(objectMapper.readValue(json, typeRef));
-        } catch (JsonProcessingException ex) {
+        } catch (JacksonException ex) {
             log.warn("Failed to deserialize JSON collection: {}", ex.getMessage());
             return Optional.empty();
         }

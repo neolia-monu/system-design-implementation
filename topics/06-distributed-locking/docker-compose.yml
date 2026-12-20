@@ -1,0 +1,70 @@
+services:
+  redis-1:
+    image: docker.io/library/redis:7.4-alpine
+    container_name: sd-dl-redis-1
+    command: ["redis-server", "--appendonly", "no", "--save", ""]
+    ports:
+      - "6391:6379"
+    volumes:
+      - dl-redis-1-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  redis-2:
+    image: docker.io/library/redis:7.4-alpine
+    container_name: sd-dl-redis-2
+    command: ["redis-server", "--appendonly", "no", "--save", ""]
+    ports:
+      - "6392:6379"
+    volumes:
+      - dl-redis-2-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  redis-3:
+    image: docker.io/library/redis:7.4-alpine
+    container_name: sd-dl-redis-3
+    command: ["redis-server", "--appendonly", "no", "--save", ""]
+    ports:
+      - "6393:6379"
+    volumes:
+      - dl-redis-3-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  postgres:
+    image: docker.io/library/postgres:16-alpine
+    container_name: sd-dl-postgres
+    environment:
+      POSTGRES_DB: lock_lab
+      POSTGRES_USER: lock_user
+      POSTGRES_PASSWORD: lock_pass
+    ports:
+      - "5436:5432"
+    volumes:
+      - dl-postgres-data:/var/lib/postgresql/data
+      - ./infra/postgres/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lock_user -d lock_lab"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  dl-redis-1-data:
+  dl-redis-2-data:
+  dl-redis-3-data:
+  dl-postgres-data:

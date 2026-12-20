@@ -1,0 +1,60 @@
+server:
+  port: ${SERVER_PORT:8083}
+
+spring:
+  application:
+    name: load-balancing-lab
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6383}
+      timeout: 1500ms
+      connect-timeout: 1500ms
+  cloud:
+    loadbalancer:
+      cache:
+        enabled: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,circuitbreakers
+  endpoint:
+    health:
+      show-details: always
+
+lb:
+  cors:
+    allowed-origins:
+      - http://localhost:3003
+      - http://127.0.0.1:3003
+  upstream:
+    connect-timeout-ms: 1500
+    read-timeout-ms: 3000
+    health-check-interval-ms: 5000
+    nodes:
+      - id: node-1
+        name: Nginx Node 1
+        host: ${NODE1_HOST:localhost}
+        port: ${NODE1_PORT:9001}
+        zone: az-1
+        weight: 1
+      - id: node-2
+        name: Nginx Node 2
+        host: ${NODE2_HOST:localhost}
+        port: ${NODE2_PORT:9002}
+        zone: az-2
+        weight: 2
+      - id: node-3
+        name: Nginx Node 3
+        host: ${NODE3_HOST:localhost}
+        port: ${NODE3_PORT:9003}
+        zone: az-3
+        weight: 3
+  circuit-breaker:
+    sliding-window-size: 6
+    minimum-number-of-calls: 3
+    failure-rate-threshold: 50
+    wait-duration-in-open-state-seconds: 10
+    permitted-calls-in-half-open-state: 2

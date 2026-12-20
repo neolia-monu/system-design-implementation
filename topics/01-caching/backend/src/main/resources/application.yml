@@ -19,7 +19,6 @@ spring:
     open-in-view: false
     properties:
       hibernate:
-        dialect: org.hibernate.dialect.PostgreSQLDialect
         format_sql: false
   data:
     redis:
@@ -27,9 +26,6 @@ spring:
       port: ${REDIS_PORT:6379}
       timeout: 3000ms
       connect-timeout: 3000ms
-  jackson:
-    serialization:
-      write-dates-as-timestamps: false
 
 logging:
   level:

@@ -1,0 +1,70 @@
+services:
+  shard-1:
+    image: docker.io/library/redis:7.4-alpine
+    container_name: sd-ch-shard-1
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    ports:
+      - "6384:6379"
+    volumes:
+      - ch_shard1_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 2s
+    restart: unless-stopped
+
+  shard-2:
+    image: docker.io/library/redis:7.4-alpine
+    container_name: sd-ch-shard-2
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    ports:
+      - "6385:6379"
+    volumes:
+      - ch_shard2_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 2s
+    restart: unless-stopped
+
+  shard-3:
+    image: docker.io/library/redis:7.4-alpine
+    container_name: sd-ch-shard-3
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    ports:
+      - "6386:6379"
+    volumes:
+      - ch_shard3_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 2s
+    restart: unless-stopped
+
+  shard-4:
+    image: docker.io/library/redis:7.4-alpine
+    container_name: sd-ch-shard-4
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    ports:
+      - "6387:6379"
+    volumes:
+      - ch_shard4_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 2s
+    restart: unless-stopped
+
+volumes:
+  ch_shard1_data:
+  ch_shard2_data:
+  ch_shard3_data:
+  ch_shard4_data:

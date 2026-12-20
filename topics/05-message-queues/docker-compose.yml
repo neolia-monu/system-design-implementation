@@ -1,0 +1,44 @@
+services:
+  rabbitmq:
+    image: docker.io/library/rabbitmq:4-management-alpine
+    container_name: sd-mq-rabbitmq
+    hostname: sd-mq-rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: mq_user
+      RABBITMQ_DEFAULT_PASS: mq_pass
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+      start_period: 10s
+    restart: unless-stopped
+
+  postgres:
+    image: docker.io/library/postgres:16-alpine
+    container_name: sd-mq-postgres
+    environment:
+      POSTGRES_DB: mq_lab
+      POSTGRES_USER: mq_user
+      POSTGRES_PASSWORD: mq_pass
+    ports:
+      - "5435:5432"
+    volumes:
+      - ./infra/postgres/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mq_user -d mq_lab"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 5s
+    restart: unless-stopped
+
+volumes:
+  rabbitmq_data:
+  postgres_data:

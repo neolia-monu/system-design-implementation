@@ -1,6 +1,6 @@
 package com.systemdesign.caching.service;
 
-import com.fasterxml.jackson.core.type.TypeReference;
+import tools.jackson.core.type.TypeReference;
 import com.systemdesign.caching.dto.ApiTraceResponse;
 import com.systemdesign.caching.dto.CacheConfigDto;
 import com.systemdesign.caching.dto.CreateProductRequest;

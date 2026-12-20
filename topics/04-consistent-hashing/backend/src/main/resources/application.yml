@@ -1,0 +1,51 @@
+server:
+  port: ${SERVER_PORT:8084}
+
+spring:
+  application:
+    name: consistent-hashing-lab-backend
+  data:
+    redis:
+      host: localhost
+      port: 6384
+      timeout: 2s
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  health:
+    redis:
+      enabled: false
+
+lab:
+  cors:
+    allowed-origins:
+      - http://localhost:3004
+      - http://127.0.0.1:3004
+  shards:
+    - id: shard-1
+      label: Shard 1
+      host: ${SHARD_1_HOST:localhost}
+      port: ${SHARD_1_PORT:6384}
+      color: "#38bdf8"
+      active-by-default: true
+    - id: shard-2
+      label: Shard 2
+      host: ${SHARD_2_HOST:localhost}
+      port: ${SHARD_2_PORT:6385}
+      color: "#34d399"
+      active-by-default: true
+    - id: shard-3
+      label: Shard 3
+      host: ${SHARD_3_HOST:localhost}
+      port: ${SHARD_3_PORT:6386}
+      color: "#a78bfa"
+      active-by-default: true
+    - id: shard-4
+      label: Shard 4
+      host: ${SHARD_4_HOST:localhost}
+      port: ${SHARD_4_PORT:6387}
+      color: "#fbbf24"
+      active-by-default: false

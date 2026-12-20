@@ -1,0 +1,86 @@
+services:
+  shard-0:
+    image: docker.io/library/postgres:16-alpine
+    container_name: sd-sh-shard-0
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: shard_lab
+      POSTGRES_USER: shard_user
+      POSTGRES_PASSWORD: shard_pass
+    ports:
+      - "5440:5432"
+    volumes:
+      - shard0_data:/var/lib/postgresql/data
+      - ./infra/postgres/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U shard_user -d shard_lab"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    command: ["postgres", "-c", "max_connections=40", "-c", "shared_buffers=64MB"]
+
+  shard-1:
+    image: docker.io/library/postgres:16-alpine
+    container_name: sd-sh-shard-1
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: shard_lab
+      POSTGRES_USER: shard_user
+      POSTGRES_PASSWORD: shard_pass
+    ports:
+      - "5441:5432"
+    volumes:
+      - shard1_data:/var/lib/postgresql/data
+      - ./infra/postgres/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U shard_user -d shard_lab"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    command: ["postgres", "-c", "max_connections=40", "-c", "shared_buffers=64MB"]
+
+  shard-2:
+    image: docker.io/library/postgres:16-alpine
+    container_name: sd-sh-shard-2
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: shard_lab
+      POSTGRES_USER: shard_user
+      POSTGRES_PASSWORD: shard_pass
+    ports:
+      - "5442:5432"
+    volumes:
+      - shard2_data:/var/lib/postgresql/data
+      - ./infra/postgres/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U shard_user -d shard_lab"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    command: ["postgres", "-c", "max_connections=40", "-c", "shared_buffers=64MB"]
+
+  replica-0:
+    image: docker.io/library/postgres:16-alpine
+    container_name: sd-sh-replica-0
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: shard_lab
+      POSTGRES_USER: shard_user
+      POSTGRES_PASSWORD: shard_pass
+    ports:
+      - "5443:5432"
+    volumes:
+      - replica0_data:/var/lib/postgresql/data
+      - ./infra/postgres/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U shard_user -d shard_lab"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    command: ["postgres", "-c", "max_connections=40", "-c", "shared_buffers=64MB"]
+
+volumes:
+  shard0_data:
+  shard1_data:
+  shard2_data:
+  replica0_data:

@@ -1,0 +1,55 @@
+server:
+  port: ${SERVER_PORT:8085}
+
+spring:
+  application:
+    name: message-queues-lab-backend
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5435/mq_lab}
+    username: ${SPRING_DATASOURCE_USERNAME:mq_user}
+    password: ${SPRING_DATASOURCE_PASSWORD:mq_pass}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 12
+      connection-timeout: 5000
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+        format_sql: false
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USERNAME:mq_user}
+    password: ${RABBITMQ_PASSWORD:mq_pass}
+    virtual-host: ${RABBITMQ_VHOST:/}
+    connection-timeout: 5000
+    publisher-confirm-type: correlated
+    publisher-returns: true
+    template:
+      mandatory: true
+    listener:
+      simple:
+        acknowledge-mode: manual
+        prefetch: 1
+        default-requeue-rejected: false
+        missing-queues-fatal: false
+        auto-startup: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    com.systemdesign.mq: INFO
+    org.springframework.amqp: WARN

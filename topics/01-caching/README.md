@@ -10,7 +10,7 @@ An interactive system design lab that lets you observe real caching mechanics li
 flowchart LR
     Browser["Browser / Learner"]
     UI["Next.js 16 Dashboard\n(http://localhost:3000)"]
-    API["Spring Boot 3.5 API\n(http://localhost:8080/api/v1)"]
+    API["Spring Boot 4.2.1 API\n(Jackson 3, http://localhost:8080/api/v1)"]
     Redis[("Redis 7.4 Cache\n(maxmemory 64MB, :6379)")]
     PG[("PostgreSQL 16 DB\n(Source of Truth, :5432)")]
     RI["RedisInsight UI (optional)\n(--profile ui, :5540)"]
@@ -35,7 +35,7 @@ flowchart LR
 ## Prerequisites
 
 - **Docker Desktop** or **Podman** (with standalone `docker-compose`)
-- **Java 21+** and **Maven 3.9+** (or `./mvnw`)
+- **Java 21+** (Spring Boot **4.2.1** with **Jackson 3**) and **Maven 3.9+** (or `./mvnw`)
 - **Node.js 20+** and **pnpm** (`npm.ps1` may be restricted on Windows PowerShell; use `pnpm`)
 
 ---
