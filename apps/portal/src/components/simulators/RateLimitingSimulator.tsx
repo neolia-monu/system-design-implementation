@@ -29,8 +29,8 @@ interface RateLimitingSimulatorProps {
 const ALGORITHMS: { id: RateAlgorithm; label: string; desc: string }[] = [
   { id: "TOKEN_BUCKET", label: "Token Bucket", desc: "Refills continuously; permits short bursts up to capacity." },
   { id: "LEAKY_BUCKET", label: "Leaky Bucket", desc: "Smooths bursts into steady constant outflow rate." },
-  { id: "FIXED_WINDOW", label: "Fixed Window", desc: "Simple counter per slot — vulnerable to 2x boundary spikes!" },
-  { id: "SLIDING_WINDOW_LOG", label: "Sliding Log", desc: "Exact rolling timestamps (Redis ZSET) — higher RAM cost." },
+  { id: "FIXED_WINDOW", label: "Fixed Window", desc: "Simple counter per slot â€” vulnerable to 2x boundary spikes!" },
+  { id: "SLIDING_WINDOW_LOG", label: "Sliding Log", desc: "Exact rolling timestamps (Redis ZSET) â€” higher RAM cost." },
   { id: "SLIDING_WINDOW_COUNTER", label: "Sliding Counter", desc: "Weighted overlap of current & previous windows in O(1)." },
 ];
 
@@ -294,13 +294,13 @@ export function RateLimitingSimulator({ scenarioTrigger }: RateLimitingSimulator
                   : "border-slate-800 bg-[#060911] text-slate-400 hover:border-slate-700 hover:text-slate-200"
               }`}
             >
-              <div className="text-[11px] font-semibold">{a.label}</div>
+              <div className="text-xs font-semibold">{a.label}</div>
             </button>
           ))}
         </div>
         <p className="mt-2 text-xs text-slate-400">
           {ALGORITHMS.find((a) => a.id === alg)?.desc}{" "}
-          <span className="font-mono text-slate-500">(Limit: {LIMIT} req / 6s window)</span>
+          <span className="font-mono text-slate-400">(Limit: {LIMIT} req / 6s window)</span>
         </p>
 
         <div className="mt-4 flex flex-wrap items-center gap-2">
@@ -374,7 +374,7 @@ export function RateLimitingSimulator({ scenarioTrigger }: RateLimitingSimulator
               {alg === "TOKEN_BUCKET" ? `${tokens.toFixed(1)} tokens` : `${Math.round(fillFraction * LIMIT)}/${LIMIT} used`}
             </text>
             <text x="130" y="144" textAnchor="middle" fill="#64748b" fontSize="10" fontFamily="monospace">
-              200 OK: {stats.ok}  ·  429 BLOCKED: {stats.limited}
+              200 OK: {stats.ok}  Â·  429 BLOCKED: {stats.limited}
             </text>
           </svg>
         </div>
@@ -412,7 +412,7 @@ export function RateLimitingSimulator({ scenarioTrigger }: RateLimitingSimulator
               </div>
             </div>
           ) : (
-            <div className="my-6 rounded-xl border border-dashed border-slate-700 bg-[#060911] p-5 text-center text-xs text-slate-500">
+            <div className="my-6 rounded-xl border border-dashed border-slate-700 bg-[#060911] p-5 text-center text-xs text-slate-400">
               Click <span className="font-semibold text-rose-300">2x Boundary Spike Attack</span> to compare admission rates side-by-side.
             </div>
           )}
@@ -424,16 +424,16 @@ export function RateLimitingSimulator({ scenarioTrigger }: RateLimitingSimulator
         <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
           HTTP Response & RateLimit Header Trace
         </h3>
-        <div className="mt-2.5 max-h-48 overflow-y-auto space-y-1.5 font-mono text-[11px]">
+        <div className="mt-2.5 max-h-48 overflow-y-auto space-y-1.5 font-mono text-xs">
           {traces.length === 0 ? (
-            <div className="py-6 text-center text-slate-500">No requests sent yet.</div>
+            <div className="py-6 text-center text-slate-400">No requests sent yet.</div>
           ) : (
             traces.map((t) => (
               <div
                 key={t.id}
                 className="flex flex-wrap items-center gap-2 rounded-lg border border-slate-800/70 bg-[#060911] px-2.5 py-1.5"
               >
-                <span className="text-slate-600">{t.ts}</span>
+                <span className="text-slate-400">{t.ts}</span>
                 <span
                   className={`rounded border px-1.5 font-bold ${
                     t.status === 200
@@ -446,7 +446,7 @@ export function RateLimitingSimulator({ scenarioTrigger }: RateLimitingSimulator
                 <span className="text-slate-400">X-RateLimit-Limit: {t.limit}</span>
                 <span className="text-sky-300">Remaining: {t.remaining}</span>
                 {t.retryAfter > 0 && <span className="text-amber-300">Retry-After: {t.retryAfter}s</span>}
-                {t.note && <span className="w-full text-[10px] text-slate-300">{t.note}</span>}
+                {t.note && <span className="w-full text-xs text-slate-300">{t.note}</span>}
               </div>
             ))
           )}

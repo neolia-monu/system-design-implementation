@@ -107,7 +107,7 @@ export function CachingSimulator({ scenarioTrigger }: CachingSimulatorProps) {
         pushTrace(
           hit.isNullSentinel ? "NULL" : "HIT",
           hit.isNullSentinel
-            ? `Null sentinel HIT for ${key} (${ms}ms) — DB shielded from ghost query.`
+            ? `Null sentinel HIT for ${key} (${ms}ms) â€” DB shielded from ghost query.`
             : `${strategy} HIT on ${key} (${ms}ms, TTL ${hit.ttlRemaining.toFixed(1)}s left).`
         );
         return;
@@ -267,7 +267,7 @@ export function CachingSimulator({ scenarioTrigger }: CachingSimulatorProps) {
               <button
                 type="button"
                 onClick={() => setCacheEnabled((v) => !v)}
-                className={`rounded-lg border px-2.5 py-1 font-mono text-[11px] font-semibold transition-colors ${
+                className={`rounded-lg border px-2.5 py-1 font-mono text-xs font-semibold transition-colors ${
                   cacheEnabled
                     ? "border-emerald-500/40 bg-emerald-500/15 text-emerald-300"
                     : "border-rose-500/40 bg-rose-500/15 text-rose-300"
@@ -278,10 +278,10 @@ export function CachingSimulator({ scenarioTrigger }: CachingSimulatorProps) {
               <button
                 type="button"
                 onClick={() => setStampedeMutex((v) => !v)}
-                className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 font-mono text-[11px] transition-colors ${
+                className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 font-mono text-xs transition-colors ${
                   stampedeMutex
                     ? "border-sky-500/40 bg-sky-500/15 text-sky-300"
-                    : "border-slate-700 bg-[#060911] text-slate-500"
+                    : "border-slate-700 bg-[#060911] text-slate-400"
                 }`}
               >
                 <Shield className="h-3 w-3" /> Mutex {stampedeMutex ? "ON" : "OFF"}
@@ -289,10 +289,10 @@ export function CachingSimulator({ scenarioTrigger }: CachingSimulatorProps) {
               <button
                 type="button"
                 onClick={() => setNullCaching((v) => !v)}
-                className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 font-mono text-[11px] transition-colors ${
+                className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 font-mono text-xs transition-colors ${
                   nullCaching
                     ? "border-violet-500/40 bg-violet-500/15 text-violet-300"
-                    : "border-slate-700 bg-[#060911] text-slate-500"
+                    : "border-slate-700 bg-[#060911] text-slate-400"
                 }`}
               >
                 Null Cache {nullCaching ? "ON" : "OFF"}
@@ -312,7 +312,7 @@ export function CachingSimulator({ scenarioTrigger }: CachingSimulatorProps) {
                     : "border-slate-800 bg-[#060911] text-slate-400 hover:border-slate-700 hover:text-slate-200"
                 }`}
               >
-                <div className="text-[11px] font-semibold leading-tight">{s.label}</div>
+                <div className="text-xs font-semibold leading-tight">{s.label}</div>
               </button>
             ))}
           </div>
@@ -392,21 +392,21 @@ export function CachingSimulator({ scenarioTrigger }: CachingSimulatorProps) {
 
           <div className="grid grid-cols-2 gap-2 text-xs">
             <div className="rounded-xl border border-slate-800 bg-[#060911] p-2.5">
-              <div className="text-[10px] uppercase tracking-wider text-slate-500">Hit Ratio</div>
+              <div className="text-xs uppercase tracking-wider text-slate-400">Hit Ratio</div>
               <div className="font-mono text-lg font-bold text-emerald-400 tabular-nums">{hitRatio}%</div>
             </div>
             <div className="rounded-xl border border-slate-800 bg-[#060911] p-2.5">
-              <div className="text-[10px] uppercase tracking-wider text-slate-500">DB Queries</div>
+              <div className="text-xs uppercase tracking-wider text-slate-400">DB Queries</div>
               <div className="font-mono text-lg font-bold text-amber-400 tabular-nums">
                 {stats.dbReads}R / {stats.dbWrites}W
               </div>
             </div>
             <div className="rounded-xl border border-slate-800 bg-[#060911] p-2.5">
-              <div className="text-[10px] uppercase tracking-wider text-slate-500">Hits</div>
+              <div className="text-xs uppercase tracking-wider text-slate-400">Hits</div>
               <div className="font-mono text-base font-bold text-emerald-300 tabular-nums">{stats.hits}</div>
             </div>
             <div className="rounded-xl border border-slate-800 bg-[#060911] p-2.5">
-              <div className="text-[10px] uppercase tracking-wider text-slate-500">Misses</div>
+              <div className="text-xs uppercase tracking-wider text-slate-400">Misses</div>
               <div className="font-mono text-base font-bold text-rose-300 tabular-nums">{stats.misses}</div>
             </div>
           </div>
@@ -420,7 +420,7 @@ export function CachingSimulator({ scenarioTrigger }: CachingSimulatorProps) {
             <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
               Request Latency Telemetry (SVG)
             </h3>
-            <div className="flex items-center gap-3 text-[10px] font-mono text-slate-400">
+            <div className="flex items-center gap-3 text-xs font-mono text-slate-400">
               <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-emerald-400" />HIT</span>
               <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-violet-400" />NULL</span>
               <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-rose-400" />MISS</span>
@@ -454,10 +454,10 @@ export function CachingSimulator({ scenarioTrigger }: CachingSimulatorProps) {
                 return (
                   <g key={s.id}>
                     <rect x={x} y={y} width={barW} height={h} rx="4" fill={color} fillOpacity="0.85" />
-                    <text x={x + barW / 2} y={y - 4} textAnchor="middle" fill={color} fontSize="8" fontFamily="monospace">
+                    <text x={x + barW / 2} y={y - 4} textAnchor="middle" fill={color} fontSize="10.5" fontFamily="monospace">
                       {s.ms}
                     </text>
-                    <text x={x + barW / 2} y={134} textAnchor="middle" fill="#64748b" fontSize="7.5" fontFamily="monospace">
+                    <text x={x + barW / 2} y={134} textAnchor="middle" fill="#64748b" fontSize="9" fontFamily="monospace">
                       {s.label.slice(0, 5)}
                     </text>
                   </g>
@@ -473,7 +473,7 @@ export function CachingSimulator({ scenarioTrigger }: CachingSimulatorProps) {
           </h3>
           <div className="mt-3 space-y-2.5 max-h-40 overflow-y-auto pr-1">
             {entries.length === 0 ? (
-              <div className="py-10 text-center font-mono text-xs text-slate-500">
+              <div className="py-10 text-center font-mono text-xs text-slate-400">
                 Redis keyspace is empty.
               </div>
             ) : (
@@ -484,14 +484,14 @@ export function CachingSimulator({ scenarioTrigger }: CachingSimulatorProps) {
                     <div className="flex items-center justify-between gap-2 text-xs">
                       <span className="font-mono font-semibold text-slate-200">{entry.key}</span>
                       <span
-                        className={`font-mono text-[11px] tabular-nums ${
+                        className={`font-mono text-xs tabular-nums ${
                           entry.isNullSentinel ? "text-violet-300" : "text-emerald-300"
                         }`}
                       >
                         {entry.ttlRemaining.toFixed(1)}s
                       </span>
                     </div>
-                    <div className="mt-1 truncate text-[11px] text-slate-500">{entry.value}</div>
+                    <div className="mt-1 truncate text-xs text-slate-400">{entry.value}</div>
                     <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
                       <div
                         className={`h-full rounded-full transition-all duration-500 ${
@@ -513,7 +513,7 @@ export function CachingSimulator({ scenarioTrigger }: CachingSimulatorProps) {
         <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
           Step-by-Step Execution Trace
         </h3>
-        <div className="mt-2.5 max-h-44 space-y-1.5 overflow-y-auto font-mono text-[11px]">
+        <div className="mt-2.5 max-h-44 space-y-1.5 overflow-y-auto font-mono text-xs">
           {traces.map((t) => {
             const cls =
               t.tag === "HIT"
@@ -529,8 +529,8 @@ export function CachingSimulator({ scenarioTrigger }: CachingSimulatorProps) {
                 : "text-slate-300 bg-slate-800/60 border-slate-700";
             return (
               <div key={t.id} className="flex items-start gap-2 rounded-lg border border-slate-800/60 bg-[#060911] px-2.5 py-1.5">
-                <span className="text-slate-600 shrink-0">{t.ts}</span>
-                <span className={`rounded border px-1.5 py-0 text-[10px] font-semibold shrink-0 ${cls}`}>
+                <span className="text-slate-400 shrink-0">{t.ts}</span>
+                <span className={`rounded border px-1.5 py-0 text-xs font-semibold shrink-0 ${cls}`}>
                   {t.tag}
                 </span>
                 <span className="text-slate-300">{t.msg}</span>

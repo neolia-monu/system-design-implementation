@@ -121,9 +121,9 @@ export function ConsistentHashingSimulator({ scenarioTrigger }: ConsistentHashin
       <div className="studio-card rounded-2xl p-4 flex flex-col items-center">
         <div className="flex w-full items-center justify-between">
           <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-            Hash Ring (0°–360°)
+            Hash Ring (0Â°â€“360Â°)
           </h3>
-          <span className="font-mono text-[11px] text-violet-300">
+          <span className="font-mono text-xs text-violet-300">
             {activeShards.length * vnodes} total vnodes
           </span>
         </div>
@@ -163,10 +163,10 @@ export function ConsistentHashingSimulator({ scenarioTrigger }: ConsistentHashin
                   y={p.y - 10}
                   textAnchor="middle"
                   fill="#fda4af"
-                  fontSize="8.5"
+                  fontSize="10"
                   fontFamily="monospace"
                 >
-                  {Math.round(lk.angle)}°
+                  {Math.round(lk.angle)}Â°
                 </text>
               </g>
             );
@@ -179,12 +179,12 @@ export function ConsistentHashingSimulator({ scenarioTrigger }: ConsistentHashin
           <text x={cx} y={cy + 12} textAnchor="middle" fill="#f8fafc" fontSize="15" fontWeight="700" fontFamily="monospace">
             {salting ? `${new Set(lookups.map((l) => l.owner.shard)).size} shards` : lookups[0].owner.shard}
           </text>
-          <text x={cx} y={cy + 30} textAnchor="middle" fill="#64748b" fontSize="9.5" fontFamily="monospace">
+          <text x={cx} y={cy + 30} textAnchor="middle" fill="#64748b" fontSize="10.5" fontFamily="monospace">
             {activeShards.length} active shards
           </text>
         </svg>
 
-        <div className="flex flex-wrap justify-center gap-3 text-[11px] font-mono">
+        <div className="flex flex-wrap justify-center gap-3 text-xs font-mono">
           {activeShards.map((s) => (
             <span key={s} className="inline-flex items-center gap-1.5 text-slate-300">
               <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: SHARD_COLORS[s] }} />
@@ -244,7 +244,7 @@ export function ConsistentHashingSimulator({ scenarioTrigger }: ConsistentHashin
 
           <div className="flex items-center gap-2">
             <div className="relative flex-1">
-              <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-500" />
+              <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
               <input
                 type="text"
                 value={lookupKey}
@@ -255,12 +255,12 @@ export function ConsistentHashingSimulator({ scenarioTrigger }: ConsistentHashin
             </div>
           </div>
 
-          <div className="rounded-xl border border-slate-800 bg-[#060911] p-3 font-mono text-[11px] space-y-1">
+          <div className="rounded-xl border border-slate-800 bg-[#060911] p-3 font-mono text-xs space-y-1">
             {lookups.map((lk) => (
               <div key={lk.key} className="flex justify-between">
                 <span className="text-slate-300">{lk.key}</span>
                 <span style={{ color: SHARD_COLORS[lk.owner.shard] }}>
-                  {lk.angle.toFixed(1)}° → {lk.owner.shard} ({lk.owner.angle.toFixed(1)}°)
+                  {lk.angle.toFixed(1)}Â° â†’ {lk.owner.shard} ({lk.owner.angle.toFixed(1)}Â°)
                 </span>
               </div>
             ))}
@@ -270,7 +270,7 @@ export function ConsistentHashingSimulator({ scenarioTrigger }: ConsistentHashin
         {/* Migration Comparison */}
         <div className="studio-card rounded-2xl p-4 space-y-3">
           <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-            Key Migration (3 → 4 Shards, 120 Sample Keys)
+            Key Migration (3 â†’ 4 Shards, 120 Sample Keys)
           </h3>
           <div>
             <div className="flex justify-between font-mono text-xs">
@@ -294,7 +294,7 @@ export function ConsistentHashingSimulator({ scenarioTrigger }: ConsistentHashin
           <div className="pt-2 border-t border-slate-800/80 grid grid-cols-2 gap-2 sm:grid-cols-4">
             {activeShards.map((s) => (
               <div key={s} className="rounded-lg border border-slate-800 bg-[#060911] p-2 text-center font-mono">
-                <div className="text-[10px]" style={{ color: SHARD_COLORS[s] }}>{s}</div>
+                <div className="text-xs" style={{ color: SHARD_COLORS[s] }}>{s}</div>
                 <div className="text-sm font-bold text-slate-100">{shardCounts[s]}</div>
               </div>
             ))}

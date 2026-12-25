@@ -63,7 +63,7 @@ export function ArchitectureMatrix({
     <button
       type="button"
       onClick={() => toggleSort(key)}
-      className="inline-flex items-center gap-1 whitespace-nowrap text-left text-[11px] font-semibold uppercase tracking-wider text-slate-400 transition-colors hover:text-sky-300"
+      className="inline-flex items-center gap-1 whitespace-nowrap text-left text-xs font-semibold uppercase tracking-wider text-slate-400 transition-colors hover:text-sky-300"
     >
       {label}
       <ArrowUpDown className={`h-3 w-3 ${sortKey === key ? "text-sky-400" : "text-slate-600"}`} />
@@ -74,17 +74,17 @@ export function ArchitectureMatrix({
     <section className="studio-card rounded-2xl overflow-hidden">
       <div className="flex flex-col gap-3 border-b border-slate-800/80 p-4 sm:p-5 lg:flex-row lg:items-center lg:justify-between">
         <div>
-          <h2 className="text-base font-semibold text-slate-100">
+          <h2 className="text-lg font-semibold text-white">
             7-Topic Architecture Comparison Matrix
           </h2>
-          <p className="mt-0.5 text-xs text-slate-400">
+          <p className="mt-1 text-sm text-slate-300">
             Compare bottlenecks, core algorithms, consistency guarantees, Spring Cloud stack, ports, and failure modes.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
           <div className="relative flex-1 sm:w-56 sm:flex-none">
-            <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-500" />
+            <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
             <input
               type="text"
               value={filter}
@@ -98,7 +98,7 @@ export function ArchitectureMatrix({
               key={infra}
               type="button"
               onClick={() => setInfraFilter(infra)}
-              className={`rounded-lg border px-2.5 py-1.5 text-[11px] font-medium transition-colors ${
+              className={`rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors ${
                 infraFilter === infra
                   ? "border-sky-500/50 bg-sky-500/15 text-sky-300"
                   : "border-slate-800 bg-[#060911] text-slate-400 hover:border-slate-700 hover:text-slate-200"
@@ -111,25 +111,25 @@ export function ArchitectureMatrix({
       </div>
 
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[820px] text-left text-[11px]">
+        <table className="w-full min-w-[1040px] text-left text-sm">
           <thead className="border-b border-slate-800/80 bg-[#060911]/60">
             <tr>
               <th className="px-3 py-2.5">{sortHeader("Topic", "num")}</th>
-              <th className="px-2.5 py-2.5 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+              <th className="px-2.5 py-2.5 text-xs font-semibold uppercase tracking-wider text-slate-400">
                 Bottleneck Solved
               </th>
-              <th className="px-2.5 py-2.5 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+              <th className="px-2.5 py-2.5 text-xs font-semibold uppercase tracking-wider text-slate-400">
                 Core Algorithms
               </th>
               <th className="px-2.5 py-2.5">{sortHeader("Consistency", "consistencyRank")}</th>
-              <th className="px-2.5 py-2.5 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+              <th className="px-2.5 py-2.5 text-xs font-semibold uppercase tracking-wider text-slate-400">
                 Backing Infra
               </th>
-              <th className="px-2.5 py-2.5 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+              <th className="px-2.5 py-2.5 text-xs font-semibold uppercase tracking-wider text-slate-400">
                 Spring Tech
               </th>
               <th className="px-2.5 py-2.5">{sortHeader("Local Ports", "apiPort")}</th>
-              <th className="px-3 py-2.5 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+              <th className="px-3 py-2.5 text-xs font-semibold uppercase tracking-wider text-slate-400">
                 Failure Modes
               </th>
             </tr>
@@ -147,7 +147,7 @@ export function ArchitectureMatrix({
                   <td className="px-3 py-3 align-top">
                     <div className="flex items-center gap-1.5">
                       <span
-                        className={`inline-flex rounded-md border px-1.5 py-0.5 font-mono text-[10px] font-semibold ${accent.badge}`}
+                        className={`inline-flex rounded-md border px-1.5 py-0.5 font-mono text-xs font-semibold ${accent.badge}`}
                       >
                         {topic.num}
                       </span>
@@ -157,7 +157,7 @@ export function ArchitectureMatrix({
                       {done && <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400 shrink-0" />}
                     </div>
                     {!compact && (
-                      <div className="mt-1 flex items-center gap-1 font-mono text-[10px] text-slate-500">
+                      <div className="mt-1 flex items-center gap-1 font-mono text-xs text-slate-400">
                         <span>{topic.id}</span>
                         <ExternalLink className="h-2.5 w-2.5" />
                       </div>
@@ -171,7 +171,7 @@ export function ArchitectureMatrix({
                       {topic.coreAlgorithms.slice(0, 3).map((alg) => (
                         <span
                           key={alg}
-                          className="rounded border border-slate-700/80 bg-slate-900/70 px-1.5 py-0.5 font-mono text-[9.5px] text-slate-300"
+                          className="rounded border border-slate-700/80 bg-slate-900/70 px-1.5 py-0.5 font-mono text-xs text-slate-300"
                         >
                           {alg}
                         </span>
@@ -179,19 +179,19 @@ export function ArchitectureMatrix({
                     </div>
                   </td>
                   <td className="px-2.5 py-3 align-top max-w-[140px]">
-                    <span className="inline-block rounded-full border border-violet-500/30 bg-violet-500/10 px-2 py-0.5 text-[9.5px] font-medium leading-tight text-violet-300">
+                    <span className="inline-block rounded-full border border-violet-500/30 bg-violet-500/10 px-2 py-0.5 text-xs font-medium leading-tight text-violet-300">
                       {topic.consistencyModel}
                     </span>
                   </td>
                   <td className="px-2.5 py-3 align-top text-slate-300 max-w-[125px] leading-snug">
                     {topic.backingInfra}
                   </td>
-                  <td className="px-2.5 py-3 align-top font-mono text-[10px] text-sky-300/90 max-w-[130px] leading-snug">
+                  <td className="px-2.5 py-3 align-top font-mono text-xs text-sky-300/90 max-w-[130px] leading-snug">
                     {topic.springTech}
                   </td>
-                  <td className="px-2.5 py-3 align-top font-mono text-[10.5px] tabular-nums whitespace-nowrap">
+                  <td className="px-2.5 py-3 align-top font-mono text-xs tabular-nums whitespace-nowrap">
                     <span className="text-emerald-400">:{topic.apiPort}</span>
-                    <span className="text-slate-600">/</span>
+                    <span className="text-slate-400">/</span>
                     <span className="text-sky-400">:{topic.uiPort}</span>
                   </td>
                   <td className="px-3 py-3 align-top max-w-[155px]">
@@ -199,7 +199,7 @@ export function ArchitectureMatrix({
                       {topic.failureModes.slice(0, 2).map((mode) => (
                         <span
                           key={mode}
-                          className="rounded border border-rose-500/25 bg-rose-500/10 px-1.5 py-0.5 text-[9.5px] text-rose-300"
+                          className="rounded border border-rose-500/25 bg-rose-500/10 px-1.5 py-0.5 text-xs text-rose-300"
                         >
                           {mode}
                         </span>
@@ -214,7 +214,7 @@ export function ArchitectureMatrix({
       </div>
 
       {rows.length === 0 && (
-        <div className="py-8 text-center text-xs text-slate-500">
+        <div className="py-8 text-center text-xs text-slate-400">
           No labs match your current filter.
         </div>
       )}

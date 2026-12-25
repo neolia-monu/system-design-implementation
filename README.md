@@ -3,7 +3,7 @@
 A hands-on monorepo of **7 self-contained, interactive system design labs**. Every topic pairs real backing infrastructure (Docker/Podman) with a **Spring Boot `4.2.1`** backend (Java 21, Jackson 3, **Spring Cloud `2026.0.1`** BOM) and a **Next.js `16.5.3`** (React 19, Tailwind CSS 4) telemetry dashboard so you can observe real algorithms, trade-offs, failure modes, and live metrics rather than just reading diagrams.
 
 **Live Portal:** [**https://system-design-implementation.vercel.app**](https://system-design-implementation.vercel.app) [![Live on Vercel](https://img.shields.io/badge/Live_Demo-Vercel-000000?logo=vercel&logoColor=white)](https://system-design-implementation.vercel.app)  
-**Current Version:** `1.1.0` (see [`VERSION`](./VERSION) and [`CHANGELOG.md`](./CHANGELOG.md)) · **CI:** [`.github/workflows/ci.yml`](./.github/workflows/ci.yml)
+**Current Version:** `1.2.0` (see [`VERSION`](./VERSION) and [`CHANGELOG.md`](./CHANGELOG.md)) · **CI:** [`.github/workflows/ci.yml`](./.github/workflows/ci.yml)
 
 ---
 
@@ -17,7 +17,7 @@ pnpm install
 pnpm dev
 ```
 
-Open **`http://localhost:3010`** for zero-backend interactive simulators across all 7 topics, an interactive Architecture Comparison Matrix, a `Ctrl+K` / `Cmd+K` Command Palette, a 21-question Quiz Arena, `localStorage` mastery progress (with JSON export/import), and an on-demand **Local Backend Connector** that probes `http://localhost:808X/api/v1/health` only when clicked.
+Open **`http://localhost:3010`** for zero-backend interactive simulators across all 7 topics, **Concept Guides & Senior Interview Q&A** (28 Q&As + 35 rules of thumb), a curated **32-item Readings & Videos Study Library** (bookmarks & read/watched tracking), a live **`A / A+ / A++` text-size comfort toggle**, an interactive Architecture Comparison Matrix, a `Ctrl+K` / `Cmd+K` Command Palette, a 21-question Quiz Arena, `localStorage` mastery progress (with JSON export/import), and an on-demand **Custom Backend URL Connector**.
 
 > **Automated CI:** [`.github/workflows/ci.yml`](./.github/workflows/ci.yml) runs `apps/portal` typechecking and production builds alongside Maven unit tests across all 7 Spring Boot `4.2.1` backends on every push and pull request.
 

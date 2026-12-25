@@ -106,7 +106,7 @@ export function LocalBackendConnector({ topic }: LocalBackendConnectorProps) {
       const elapsed = Math.round(performance.now() - start);
       if (res.ok) {
         setStatus("online");
-        setDetail(`HTTP ${res.status} OK in ${elapsed}ms · Connected to ${base}.`);
+        setDetail(`HTTP ${res.status} OK in ${elapsed}ms Â· Connected to ${base}.`);
       } else {
         setStatus("offline");
         setDetail(`Responded with HTTP ${res.status} in ${elapsed}ms from ${base}.`);
@@ -154,25 +154,25 @@ export function LocalBackendConnector({ topic }: LocalBackendConnectorProps) {
     switch (status) {
       case "online":
         return (
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/35 bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[11px] font-medium text-emerald-300">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/35 bg-emerald-500/15 px-2.5 py-0.5 font-mono text-xs font-medium text-emerald-300">
             <Wifi className="h-3 w-3" /> CONNECTED
           </span>
         );
       case "offline":
         return (
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-rose-500/35 bg-rose-500/15 px-2.5 py-0.5 font-mono text-[11px] font-medium text-rose-300">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-rose-500/35 bg-rose-500/15 px-2.5 py-0.5 font-mono text-xs font-medium text-rose-300">
             <WifiOff className="h-3 w-3" /> UNREACHABLE
           </span>
         );
       case "checking":
         return (
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-sky-500/35 bg-sky-500/15 px-2.5 py-0.5 font-mono text-[11px] font-medium text-sky-300">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-sky-500/35 bg-sky-500/15 px-2.5 py-0.5 font-mono text-xs font-medium text-sky-300">
             <Loader2 className="h-3 w-3 animate-spin" /> PROBING
           </span>
         );
       default:
         return (
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-700 bg-slate-800/70 px-2.5 py-0.5 font-mono text-[11px] font-medium text-slate-300">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-700 bg-slate-800/70 px-2.5 py-0.5 font-mono text-xs font-medium text-slate-300">
             <Activity className="h-3 w-3 text-sky-400" /> CLOUD SIMULATOR MODE
           </span>
         );
@@ -188,12 +188,12 @@ export function LocalBackendConnector({ topic }: LocalBackendConnectorProps) {
           </div>
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <h3 className="text-sm font-semibold text-slate-100">
-                Backend Connector & Lab Source
+              <h3 className="text-base font-semibold text-white">
+                Backend Connector &amp; Lab Source
               </h3>
               {badge}
             </div>
-            <p className="mt-1 text-xs text-slate-400">{detail}</p>
+            <p className="mt-1 text-sm leading-6 text-slate-300">{detail}</p>
           </div>
         </div>
 
@@ -214,7 +214,7 @@ export function LocalBackendConnector({ topic }: LocalBackendConnectorProps) {
               href={`http://${runtimeHost}:${topic.uiPort}`}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1 rounded-lg border border-emerald-500/35 bg-emerald-500/10 px-2.5 py-1.5 font-mono text-[11px] font-medium text-emerald-300 transition-colors hover:bg-emerald-500/20"
+              className="inline-flex items-center gap-1 rounded-lg border border-emerald-500/35 bg-emerald-500/10 px-2.5 py-1.5 font-mono text-xs font-medium text-emerald-300 transition-colors hover:bg-emerald-500/20"
             >
               Local UI :{topic.uiPort}
               <ExternalLink className="h-3 w-3" />
@@ -239,7 +239,7 @@ export function LocalBackendConnector({ topic }: LocalBackendConnectorProps) {
                 ? `Optional custom URL (blank probes ${runtimeHost}:${topic.apiPort})`
                 : "https://your-api.example.com"
             }
-            className="w-full rounded-lg border border-slate-800 bg-[#060911] px-3 py-2 font-mono text-xs text-slate-200 placeholder-slate-500 outline-none focus:border-sky-500/60"
+            className="w-full rounded-lg border border-slate-800 bg-[#060911] px-3.5 py-2.5 font-mono text-sm text-slate-100 placeholder-slate-400 outline-none focus:border-sky-500/60"
           />
         </div>
         <button
@@ -264,22 +264,22 @@ export function LocalBackendConnector({ topic }: LocalBackendConnectorProps) {
             type="button"
             onClick={() => setDrawerOpen((v) => !v)}
             aria-expanded={drawerOpen}
-            className="inline-flex items-center gap-2 text-left text-xs font-semibold text-slate-200 hover:text-white"
+            className="inline-flex items-center gap-2 text-left text-sm font-semibold text-slate-100 hover:text-white"
           >
             {drawerOpen ? (
               <ChevronDown className="h-4 w-4 text-sky-400" />
             ) : (
-              <ChevronRight className="h-4 w-4 text-slate-500" />
+              <ChevronRight className="h-4 w-4 text-slate-400" />
             )}
             Run Full Docker + Spring Boot Stack Locally
           </button>
 
           <div className="flex items-center gap-2">
-            <span className="hidden sm:inline font-mono text-[10px] text-slate-500">
-              API :{topic.apiPort} · UI :{topic.uiPort} · {topic.infraPorts}
+            <span className="hidden sm:inline font-mono text-xs text-slate-400">
+              API :{topic.apiPort} Â· UI :{topic.uiPort} Â· {topic.infraPorts}
             </span>
             {drawerOpen && (
-              <div className="inline-flex rounded-lg border border-slate-800 bg-[#0d1322] p-0.5 font-mono text-[10px]">
+              <div className="inline-flex rounded-lg border border-slate-800 bg-[#0d1322] p-0.5 font-mono text-xs">
                 <button
                   type="button"
                   onClick={() => setShellSyntax("bash")}
@@ -315,11 +315,11 @@ export function LocalBackendConnector({ topic }: LocalBackendConnectorProps) {
                 className="flex items-center justify-between gap-2 rounded-lg border border-slate-800/80 bg-[#0d1322] px-3 py-2"
               >
                 <div className="min-w-0">
-                  <div className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+                  <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-400">
                     <Terminal className="h-2.5 w-2.5" />
                     {item.label}
                   </div>
-                  <code className="mt-0.5 block truncate font-mono text-[11px] text-slate-300">
+                  <code className="mt-0.5 block truncate font-mono text-xs text-slate-300">
                     {item.cmd}
                   </code>
                 </div>

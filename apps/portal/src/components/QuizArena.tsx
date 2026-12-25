@@ -52,19 +52,19 @@ export function QuizArena({ answers, onAnswer, onClearAnswers }: QuizArenaProps)
       <section className="studio-card rounded-2xl p-5 sm:p-6">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div>
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-violet-500/30 bg-violet-500/10 px-2.5 py-0.5 text-[11px] font-medium text-violet-300">
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-violet-500/30 bg-violet-500/10 px-2.5 py-0.5 text-xs font-medium text-violet-300">
               <Brain className="h-3.5 w-3.5" />
-              21 Deeply Technical Questions · 3 Per Topic
+              21 Deeply Technical Questions Â· 3 Per Topic
             </div>
-            <h1 className="mt-2 text-2xl font-bold text-white">System Design Quiz Arena</h1>
-            <p className="mt-1 text-xs text-slate-400">
+            <h1 className="mt-2 text-3xl font-bold tracking-tight text-white">System Design Quiz Arena</h1>
+            <p className="mt-1.5 text-sm leading-6 text-slate-300">
               Validate your intuition on stampedes, Lua atomicity, circuit breakers, vnodes, DLQs, fencing tokens, and RYOW consistency.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
             <div className="rounded-xl border border-slate-800 bg-[#060911] px-4 py-2.5 text-center">
-              <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+              <div className="text-xs font-semibold uppercase tracking-wider text-slate-400">
                 Progress
               </div>
               <div className="font-mono text-lg font-bold text-sky-400 tabular-nums">
@@ -72,7 +72,7 @@ export function QuizArena({ answers, onAnswer, onClearAnswers }: QuizArenaProps)
               </div>
             </div>
             <div className="rounded-xl border border-slate-800 bg-[#060911] px-4 py-2.5 text-center">
-              <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+              <div className="text-xs font-semibold uppercase tracking-wider text-slate-400">
                 Score
               </div>
               <div className="font-mono text-lg font-bold text-emerald-400 tabular-nums">
@@ -127,14 +127,14 @@ export function QuizArena({ answers, onAnswer, onClearAnswers }: QuizArenaProps)
                 }`}
               >
                 <div className="flex items-center justify-between">
-                  <span className={`font-mono text-[10px] font-semibold ${accent.text}`}>
+                  <span className={`font-mono text-xs font-semibold ${accent.text}`}>
                     {t.num}
                   </span>
-                  <span className="font-mono text-[11px] font-bold text-slate-200 tabular-nums">
+                  <span className="font-mono text-xs font-bold text-slate-200 tabular-nums">
                     {ok}/{qs.length}
                   </span>
                 </div>
-                <div className="mt-1 truncate text-[11px] text-slate-400">{t.shortTitle}</div>
+                <div className="mt-1 truncate text-xs text-slate-400">{t.shortTitle}</div>
               </button>
             );
           })}
@@ -144,7 +144,7 @@ export function QuizArena({ answers, onAnswer, onClearAnswers }: QuizArenaProps)
       {/* Filters */}
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-1.5">
-          <Filter className="mr-1 h-3.5 w-3.5 text-slate-500" />
+          <Filter className="mr-1 h-3.5 w-3.5 text-slate-400" />
           <button
             type="button"
             onClick={() => setDomainFilter("ALL")}
@@ -204,20 +204,20 @@ export function QuizArena({ answers, onAnswer, onClearAnswers }: QuizArenaProps)
             return (
               <article key={q.id} className="studio-card rounded-2xl p-5">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-mono text-[11px] font-bold text-slate-500">
+                  <span className="font-mono text-xs font-bold text-slate-400">
                     Q{String(globalNum).padStart(2, "0")}
                   </span>
                   <span
-                    className={`rounded-md border px-2 py-0.5 font-mono text-[10px] font-semibold ${accent.badge}`}
+                    className={`rounded-md border px-2 py-0.5 font-mono text-xs font-semibold ${accent.badge}`}
                   >
-                    {topic.num} · {topic.shortTitle}
+                    {topic.num} Â· {topic.shortTitle}
                   </span>
-                  <span className="rounded-md border border-slate-700 bg-slate-900 px-2 py-0.5 text-[10px] font-medium text-slate-300">
+                  <span className="rounded-md border border-slate-700 bg-slate-900 px-2 py-0.5 text-xs font-medium text-slate-300">
                     {q.difficulty}
                   </span>
                   {isAnswered && (
                     <span
-                      className={`ml-auto inline-flex items-center gap-1 font-mono text-[11px] font-semibold ${
+                      className={`ml-auto inline-flex items-center gap-1 font-mono text-xs font-semibold ${
                         isCorrect ? "text-emerald-400" : "text-rose-400"
                       }`}
                     >
@@ -234,7 +234,7 @@ export function QuizArena({ answers, onAnswer, onClearAnswers }: QuizArenaProps)
                   )}
                 </div>
 
-                <h3 className="mt-3 text-sm font-semibold leading-relaxed text-slate-100 sm:text-base">
+                <h3 className="mt-3 text-base font-semibold leading-relaxed text-slate-100 sm:text-lg">
                   {q.question}
                 </h3>
 
@@ -250,7 +250,7 @@ export function QuizArena({ answers, onAnswer, onClearAnswers }: QuizArenaProps)
                         cls =
                           "border-rose-500/60 bg-rose-500/12 text-rose-100 ring-1 ring-rose-500/25";
                       } else {
-                        cls = "border-slate-800/50 bg-[#060911]/50 text-slate-500";
+                        cls = "border-slate-800/50 bg-[#060911]/50 text-slate-400";
                       }
                     }
 
@@ -259,9 +259,9 @@ export function QuizArena({ answers, onAnswer, onClearAnswers }: QuizArenaProps)
                         key={idx}
                         type="button"
                         onClick={() => onAnswer(q.id, idx)}
-                        className={`flex items-start gap-3 rounded-xl border px-3.5 py-2.5 text-left text-xs transition-colors sm:text-sm ${cls}`}
+                        className={`flex items-start gap-3 rounded-xl border px-4 py-3 text-left text-sm transition-colors sm:text-base ${cls}`}
                       >
-                        <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md border border-current/25 font-mono text-[10px] font-semibold">
+                        <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md border border-current/25 font-mono text-xs font-semibold">
                           {String.fromCharCode(65 + idx)}
                         </span>
                         <span className="leading-snug">{opt}</span>
@@ -272,7 +272,7 @@ export function QuizArena({ answers, onAnswer, onClearAnswers }: QuizArenaProps)
 
                 {isAnswered && (
                   <div
-                    className={`mt-4 rounded-xl border px-4 py-3 text-xs leading-relaxed ${
+                    className={`mt-4 rounded-xl border px-4 py-3.5 text-sm leading-6 ${
                       isCorrect
                         ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-100"
                         : "border-amber-500/30 bg-amber-500/10 text-amber-100"

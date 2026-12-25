@@ -110,8 +110,8 @@ export function DistributedLockingSimulator({ scenarioTrigger }: DistributedLock
     setQuorumResult({ granted: true, count: quorumCount, worker: "Split-Brain Sim", token: tokB });
     setDbBalanceOwner(
       fencingEnabled
-        ? `SAFE · Worker B (#${tokB})`
-        : `CORRUPTED · Stale #${tokA}!`
+        ? `SAFE Â· Worker B (#${tokB})`
+        : `CORRUPTED Â· Stale #${tokA}!`
     );
   }, [fencingEnabled, lastToken, quorumCount]);
 
@@ -184,7 +184,7 @@ export function DistributedLockingSimulator({ scenarioTrigger }: DistributedLock
         </div>
 
         <div className="flex flex-wrap items-center gap-2 text-xs">
-          <span className="font-semibold uppercase tracking-wider text-slate-500 mr-1">
+          <span className="font-semibold uppercase tracking-wider text-slate-400 mr-1">
             Partitions:
           </span>
           {nodesUp.map((up, i) => (
@@ -192,17 +192,17 @@ export function DistributedLockingSimulator({ scenarioTrigger }: DistributedLock
               key={i}
               type="button"
               onClick={() => toggleNode(i as 0 | 1 | 2)}
-              className={`rounded-lg border px-2.5 py-1 font-mono text-[11px] font-semibold transition-colors ${
+              className={`rounded-lg border px-2.5 py-1 font-mono text-xs font-semibold transition-colors ${
                 up
                   ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-300"
                   : "border-rose-500/45 bg-rose-500/15 text-rose-300"
               }`}
             >
-              redis-{i + 1} (:{6391 + i}) · {up ? "UP" : "PARTITIONED"}
+              redis-{i + 1} (:{6391 + i}) Â· {up ? "UP" : "PARTITIONED"}
             </button>
           ))}
           <span
-            className={`ml-auto font-mono text-[11px] font-bold ${
+            className={`ml-auto font-mono text-xs font-bold ${
               quorumCount >= 2 ? "text-emerald-400" : "text-rose-400"
             }`}
           >
@@ -217,11 +217,11 @@ export function DistributedLockingSimulator({ scenarioTrigger }: DistributedLock
           {/* Workers */}
           <rect x="20" y="38" width="128" height="58" rx="12" fill="#060911" stroke="#38bdf8" strokeWidth="1.6" />
           <text x="84" y="64" textAnchor="middle" fill="#7dd3fc" fontSize="11.5" fontWeight="700">Worker A</text>
-          <text x="84" y="82" textAnchor="middle" fill="#64748b" fontSize="9.5" fontFamily="monospace">GC pause risk</text>
+          <text x="84" y="82" textAnchor="middle" fill="#64748b" fontSize="10.5" fontFamily="monospace">GC pause risk</text>
 
           <rect x="20" y="126" width="128" height="58" rx="12" fill="#060911" stroke="#a78bfa" strokeWidth="1.6" />
           <text x="84" y="152" textAnchor="middle" fill="#c4b5fd" fontSize="11.5" fontWeight="700">Worker B</text>
-          <text x="84" y="170" textAnchor="middle" fill="#64748b" fontSize="9.5" fontFamily="monospace">competing holder</text>
+          <text x="84" y="170" textAnchor="middle" fill="#64748b" fontSize="10.5" fontFamily="monospace">competing holder</text>
 
           {/* 3 Redis Nodes */}
           {nodesUp.map((up, i) => {
@@ -259,7 +259,7 @@ export function DistributedLockingSimulator({ scenarioTrigger }: DistributedLock
           <text x="620" y="80" textAnchor="middle" fill="#e2e8f0" fontSize="12" fontWeight="700">
             PostgreSQL Gate
           </text>
-          <text x="620" y="99" textAnchor="middle" fill={fencingEnabled ? "#34d399" : "#fb7185"} fontSize="9.5" fontFamily="monospace">
+          <text x="620" y="99" textAnchor="middle" fill={fencingEnabled ? "#34d399" : "#fb7185"} fontSize="10.5" fontFamily="monospace">
             Fencing: {fencingEnabled ? "ENFORCED (409)" : "DISABLED"}
           </text>
           <rect x="536" y="112" width="168" height="22" rx="6" fill="#0d1322" stroke="#1e293b" />
@@ -277,9 +277,9 @@ export function DistributedLockingSimulator({ scenarioTrigger }: DistributedLock
         <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
           Quorum & Split-Brain Timeline
         </h3>
-        <div className="mt-2.5 space-y-1.5 font-mono text-[11px]">
+        <div className="mt-2.5 space-y-1.5 font-mono text-xs">
           {steps.length === 0 ? (
-            <div className="py-5 text-center text-slate-500">
+            <div className="py-5 text-center text-slate-400">
               Acquire a lock or trigger the Kleppmann GC-Pause Split-Brain timeline above.
             </div>
           ) : (
@@ -295,8 +295,8 @@ export function DistributedLockingSimulator({ scenarioTrigger }: DistributedLock
               return (
                 <div key={i} className={`flex flex-wrap items-center gap-2 rounded-lg border px-3 py-2 ${cls}`}>
                   <span className="font-bold">{s.step}</span>
-                  <span className="rounded bg-black/30 px-1.5 py-0.5 text-[10px]">{s.actor}</span>
-                  <span className="text-[10px] opacity-80">tok #{s.token}</span>
+                  <span className="rounded bg-black/30 px-1.5 py-0.5 text-xs">{s.actor}</span>
+                  <span className="text-xs opacity-80">tok #{s.token}</span>
                   <span className="text-slate-100">{s.detail}</span>
                 </div>
               );

@@ -10,10 +10,17 @@ const DEFAULT_PROGRESS: MasteryProgress = {
   version: 1,
   completedTopics: [],
   quizAnswers: {},
+  completedResources: [],
+  bookmarkedResources: [],
   updatedAt: new Date().toISOString(),
 };
 
 const VALID_TOPICS = new Set<string>(TOPICS.map((t) => t.id));
+
+function uniqueStrings(raw: unknown): string[] {
+  if (!Array.isArray(raw)) return [];
+  return Array.from(new Set(raw.filter((item): item is string => typeof item === "string" && item.trim().length > 0)));
+}
 
 function parseImportedProgress(raw: unknown): MasteryProgress | null {
   if (!raw || typeof raw !== "object") return null;
@@ -33,7 +40,9 @@ function parseImportedProgress(raw: unknown): MasteryProgress | null {
     version: 1,
     completedTopics: Array.from(new Set(rawTopics)),
     quizAnswers: rawAnswers,
-    updatedAt: new Date().toISOString(),
+    completedResources: uniqueStrings(candidate.completedResources),
+    bookmarkedResources: uniqueStrings(candidate.bookmarkedResources),
+    updatedAt: typeof candidate.updatedAt === "string" ? candidate.updatedAt : new Date().toISOString(),
   };
 }
 
@@ -101,11 +110,35 @@ export function useMasteryProgress() {
     [progress, persist]
   );
 
+  const toggleResourceComplete = useCallback(
+    (resourceId: string) => {
+      const exists = progress.completedResources.includes(resourceId);
+      const completedResources = exists
+        ? progress.completedResources.filter((id) => id !== resourceId)
+        : [...progress.completedResources, resourceId];
+      persist({ ...progress, completedResources, updatedAt: new Date().toISOString() });
+    },
+    [progress, persist]
+  );
+
+  const toggleResourceBookmark = useCallback(
+    (resourceId: string) => {
+      const exists = progress.bookmarkedResources.includes(resourceId);
+      const bookmarkedResources = exists
+        ? progress.bookmarkedResources.filter((id) => id !== resourceId)
+        : [...progress.bookmarkedResources, resourceId];
+      persist({ ...progress, bookmarkedResources, updatedAt: new Date().toISOString() });
+    },
+    [progress, persist]
+  );
+
   const resetAllProgress = useCallback(() => {
     persist({
       version: 1,
       completedTopics: [],
       quizAnswers: {},
+      completedResources: [],
+      bookmarkedResources: [],
       updatedAt: new Date().toISOString(),
     });
   }, [persist]);
@@ -127,7 +160,7 @@ export function useMasteryProgress() {
         if (!parsed) {
           return { ok: false, error: "Invalid mastery progress JSON format." };
         }
-        persist(parsed);
+        persist({ ...parsed, updatedAt: new Date().toISOString() });
         return { ok: true };
       } catch {
         return { ok: false, error: "Could not parse JSON file." };
@@ -142,6 +175,8 @@ export function useMasteryProgress() {
     toggleTopicComplete,
     recordQuizAnswer,
     clearQuizAnswers,
+    toggleResourceComplete,
+    toggleResourceBookmark,
     resetAllProgress,
     exportProgressJson,
     importProgressJson,

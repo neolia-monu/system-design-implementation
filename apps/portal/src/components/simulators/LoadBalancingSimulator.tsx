@@ -91,7 +91,7 @@ export function LoadBalancingSimulator({ scenarioTrigger }: LoadBalancingSimulat
       }
 
       if (!chosenAny) {
-        setLogMsg("HTTP 503 Service Unavailable — all nodes are crashed or circuit-OPEN!");
+        setLogMsg("HTTP 503 Service Unavailable â€” all nodes are crashed or circuit-OPEN!");
         return;
       }
 
@@ -217,7 +217,7 @@ export function LoadBalancingSimulator({ scenarioTrigger }: LoadBalancingSimulat
             <RotateCcw className="h-3.5 w-3.5" />
           </button>
         </div>
-        <p className="mt-2 font-mono text-[11px] text-sky-300/90">{logMsg}</p>
+        <p className="mt-2 font-mono text-xs text-sky-300/90">{logMsg}</p>
       </div>
 
       {/* Interactive SVG Topology */}
@@ -236,8 +236,8 @@ export function LoadBalancingSimulator({ scenarioTrigger }: LoadBalancingSimulat
           <text x="302" y="96" textAnchor="middle" fill="#38bdf8" fontSize="12" fontWeight="700">Load Balancer</text>
           <text x="302" y="114" textAnchor="middle" fill="#cbd5e1" fontSize="10" fontFamily="monospace">{alg}</text>
           <rect x="228" y="126" width="149" height="22" rx="6" fill="#060911" stroke="#1e293b" />
-          <text x="302" y="140" textAnchor="middle" fill="#94a3b8" fontSize="9.5" fontFamily="monospace">
-            :8083 · Auto-retry (3x)
+          <text x="302" y="140" textAnchor="middle" fill="#94a3b8" fontSize="10.5" fontFamily="monospace">
+            :8083 Â· Auto-retry (3x)
           </text>
 
           {/* Nodes */}
@@ -260,11 +260,11 @@ export function LoadBalancingSimulator({ scenarioTrigger }: LoadBalancingSimulat
                 <text x="502" y={cy - 7} fill="#f1f5f9" fontSize="11.5" fontWeight="700" fontFamily="monospace">
                   {node.id} (:{node.port})
                 </text>
-                <text x="502" y={cy + 12} fill="#94a3b8" fontSize="9.5" fontFamily="monospace">
-                  {node.handled} req · w={node.weight} · {node.delayMs}ms
+                <text x="502" y={cy + 12} fill="#94a3b8" fontSize="10.5" fontFamily="monospace">
+                  {node.handled} req Â· w={node.weight} Â· {node.delayMs}ms
                 </text>
                 <rect x="605" y={cy - 19} width="46" height="16" rx="8" fill={badgeColor} fillOpacity="0.18" stroke={badgeColor} strokeWidth="0.8" />
-                <text x="628" y={cy - 8} textAnchor="middle" fill={badgeColor} fontSize="7.5" fontWeight="700" fontFamily="monospace">
+                <text x="628" y={cy - 8} textAnchor="middle" fill={badgeColor} fontSize="9" fontWeight="700" fontFamily="monospace">
                   {node.healthy ? node.cbState.slice(0, 6) : "DOWN"}
                 </text>
               </g>
@@ -284,7 +284,7 @@ export function LoadBalancingSimulator({ scenarioTrigger }: LoadBalancingSimulat
                 <button
                   type="button"
                   onClick={() => toggleHealth(node.id)}
-                  className={`rounded-lg border px-2.5 py-1 font-mono text-[10px] font-semibold transition-colors ${
+                  className={`rounded-lg border px-2.5 py-1 font-mono text-xs font-semibold transition-colors ${
                     node.healthy
                       ? "border-emerald-500/40 bg-emerald-500/15 text-emerald-300 hover:bg-rose-500/15 hover:text-rose-300 hover:border-rose-500/40"
                       : "border-rose-500/40 bg-rose-500/15 text-rose-300 hover:bg-emerald-500/15 hover:text-emerald-300 hover:border-emerald-500/40"
@@ -295,7 +295,7 @@ export function LoadBalancingSimulator({ scenarioTrigger }: LoadBalancingSimulat
               </div>
 
               <div>
-                <div className="flex justify-between text-[11px] font-mono text-slate-400">
+                <div className="flex justify-between text-xs font-mono text-slate-400">
                   <span>Share</span>
                   <span className="text-sky-300">{node.handled} req ({sharePct}%)</span>
                 </div>
@@ -304,7 +304,7 @@ export function LoadBalancingSimulator({ scenarioTrigger }: LoadBalancingSimulat
                 </div>
               </div>
 
-              <div className="space-y-2 text-[11px]">
+              <div className="space-y-2 text-xs">
                 <div>
                   <div className="flex justify-between font-mono text-slate-400">
                     <span>Weight</span>

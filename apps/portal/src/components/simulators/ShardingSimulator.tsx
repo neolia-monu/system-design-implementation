@@ -153,9 +153,9 @@ export function ShardingSimulator({ scenarioTrigger }: ShardingSimulatorProps) {
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-          <p className="font-mono text-[11px] text-indigo-200">{lastReadNote}</p>
+          <p className="font-mono text-xs text-indigo-200">{lastReadNote}</p>
           <div className="flex items-center gap-2">
-            <span className="font-mono text-[10px] text-slate-400">Replica lag: {lagMs}ms</span>
+            <span className="font-mono text-xs text-slate-400">Replica lag: {lagMs}ms</span>
             <input
               type="range"
               min={50}
@@ -175,7 +175,7 @@ export function ShardingSimulator({ scenarioTrigger }: ShardingSimulatorProps) {
           {/* Router */}
           <rect x="20" y="82" width="142" height="66" rx="12" fill="#0b1628" stroke="#818cf8" strokeWidth="1.8" />
           <text x="91" y="109" textAnchor="middle" fill="#a5b4fc" fontSize="12" fontWeight="700">Shard Router</text>
-          <text x="91" y="128" textAnchor="middle" fill="#cbd5e1" fontSize="9.5" fontFamily="monospace">{strategy}</text>
+          <text x="91" y="128" textAnchor="middle" fill="#cbd5e1" fontSize="10.5" fontFamily="monospace">{strategy}</text>
 
           {/* 3 Primary Shards */}
           {[0, 1, 2].map((i) => {
@@ -200,8 +200,8 @@ export function ShardingSimulator({ scenarioTrigger }: ShardingSimulatorProps) {
                 <text x="448" y={cy - 6} textAnchor="end" fill={hot ? "#fda4af" : "#7dd3fc"} fontSize="10" fontWeight="700" fontFamily="monospace">
                   {share}%
                 </text>
-                <text x="282" y={cy + 13} fill="#94a3b8" fontSize="9.5" fontFamily="monospace">
-                  {labels[i]} · {counts[i]} rows{i === 0 ? ` · v${primaryVer}` : ""}
+                <text x="282" y={cy + 13} fill="#94a3b8" fontSize="10.5" fontFamily="monospace">
+                  {labels[i]} Â· {counts[i]} rows{i === 0 ? ` Â· v${primaryVer}` : ""}
                 </text>
               </g>
             );
@@ -209,14 +209,14 @@ export function ShardingSimulator({ scenarioTrigger }: ShardingSimulatorProps) {
 
           {/* Async Lag -> Replica 0 */}
           <line x1="460" y1="44" x2="546" y2="44" stroke="#f59e0b" strokeWidth="1.8" strokeDasharray="4 4" className="animate-flow-dash-slow" />
-          <text x="503" y="34" textAnchor="middle" fill="#fcd34d" fontSize="8.5" fontFamily="monospace">
+          <text x="503" y="34" textAnchor="middle" fill="#fcd34d" fontSize="10" fontFamily="monospace">
             {lagMs}ms lag
           </text>
           <rect x="546" y="18" width="174" height="54" rx="11" fill="#171207" stroke="#f59e0b" strokeWidth="1.6" />
           <text x="633" y="40" textAnchor="middle" fill="#fde68a" fontSize="11" fontWeight="700" fontFamily="monospace">
             replica-0 (:5443)
           </text>
-          <text x="633" y="58" textAnchor="middle" fill={replicaVer < primaryVer ? "#fb7185" : "#34d399"} fontSize="9.5" fontFamily="monospace">
+          <text x="633" y="58" textAnchor="middle" fill={replicaVer < primaryVer ? "#fb7185" : "#34d399"} fontSize="10.5" fontFamily="monospace">
             version: v{replicaVer} {replicaVer < primaryVer ? "(STALE)" : "(SYNC)"}
           </text>
 

@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.0] - 2026-12-26
+
+### Added
+- **Portal Typography, Concept Guides & Study Library (`apps/portal`, #6)**:
+  - Loaded **`Inter`** and **`JetBrains Mono`** via `next/font/google` with an upgraded global typography scale (zero sub-12px classes, `14–16px` body/nav/controls, WCAG contrast lift).
+  - Added live **`A / A+ / A++` Text Size Comfort toggle** (`Standard` `16px` / `Large` `17.5px` / `XL` `19px`, persisted in `localStorage`) in the sticky top command bar and Command Palette.
+  - Added **3 tabs inside every Lab**: `Interactive Simulator`, **`Concept Guide & Interview Prep`** (deep-dive mental model, numbered request lifecycle, 35 rules of thumb, real-world case studies, When/When-Not decision grids, and 28 expandable senior interview Q&As across all 7 topics), and **`Readings & Videos`**.
+  - Added global **Study Library** view featuring **32 curated resources** (26 verified `https://` links to MIT 6.824, Martin Kleppmann, ByteByteGo, Gaurav Sen, Hussein Nasser, Meta Memcache, Amazon Dynamo, Stripe, Cloudflare, Instagram, Redis/Resilience4j/RabbitMQ/PostgreSQL official docs, and Google SRE Book + 6 DDIA / System Design Interview book references) with search, Topic/Type/Difficulty filters, bookmarks, and read/watched tracking integrated into Mastery Progress.
+  - Added **Featured Videos & Seminal Papers** strip to the Overview page and searchable featured resource jumps to the `Ctrl+K` Command Palette.
+
 ## [1.1.1] - 2026-12-25
 
 ### Fixed

@@ -2,31 +2,51 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
-  Command,
-  Search,
-  LayoutGrid,
-  Table2,
-  Brain,
-  Zap,
-  Download,
-  RotateCcw,
-  CornerDownLeft,
-  ArrowUp,
   ArrowDown,
+  ArrowUp,
+  BookMarked,
+  Brain,
+  Command,
+  CornerDownLeft,
+  Download,
+  ExternalLink,
   FlaskConical,
+  LayoutGrid,
+  RotateCcw,
+  Search,
+  Table2,
+  Type,
   X,
+  Zap,
 } from "lucide-react";
-import { TOPICS, ACCENT_STYLES } from "@/data/topics";
-import type { ScenarioId, TopicId, ViewId } from "@/types/portal";
+import { ACCENT_STYLES, TOPICS } from "@/data/topics";
+import { LEARNING_RESOURCES } from "@/data/resources";
+import type { ScenarioId, TextScale, TopicId, ViewId } from "@/types/portal";
 
 interface CommandItem {
   id: string;
-  group: "Navigation" | "Lab Simulators" | "Failure Scenarios" | "Actions";
+  group:
+    | "Navigation"
+    | "Lab Simulators"
+    | "Failure Scenarios"
+    | "Featured Readings & Videos"
+    | "Text Size"
+    | "Actions";
   title: string;
   subtitle: string;
   keywords: string;
   accent?: string;
-  icon: "overview" | "matrix" | "quiz" | "lab" | "scenario" | "export" | "reset";
+  icon:
+    | "overview"
+    | "matrix"
+    | "library"
+    | "quiz"
+    | "lab"
+    | "scenario"
+    | "resource"
+    | "textsize"
+    | "export"
+    | "reset";
   run: () => void;
 }
 
@@ -35,6 +55,7 @@ interface CommandPaletteProps {
   onClose: () => void;
   onNavigate: (view: ViewId) => void;
   onLaunchScenario: (topicId: TopicId, scenario: ScenarioId) => void;
+  onSetTextScale: (scale: TextScale) => void;
   onExportProgress: () => void;
   onResetProgress: () => void;
 }
@@ -64,6 +85,7 @@ export function CommandPalette({
   onClose,
   onNavigate,
   onLaunchScenario,
+  onSetTextScale,
   onExportProgress,
   onResetProgress,
 }: CommandPaletteProps) {
@@ -78,7 +100,7 @@ export function CommandPalette({
         id: "nav-overview",
         group: "Navigation",
         title: "Overview Dashboard",
-        subtitle: "Hero, stack overview, mastery progress & quick jump cards",
+        subtitle: "Hero, mastery progress, quick jump cards & featured resources",
         keywords: "home landing overview dashboard start",
         icon: "overview",
         run: () => onNavigate("overview"),
@@ -91,6 +113,16 @@ export function CommandPalette({
         keywords: "matrix table compare architecture ports spring",
         icon: "matrix",
         run: () => onNavigate("matrix"),
+      },
+      {
+        id: "nav-library",
+        group: "Navigation",
+        title: "Study Library (Readings & Videos)",
+        subtitle: "Browse, bookmark, and track curated papers, videos, blogs & books",
+        keywords: "library study readings videos papers books bookmarks ddia mit kleppmann",
+        accent: "text-sky-400",
+        icon: "library",
+        run: () => onNavigate("library"),
       },
       {
         id: "nav-quiz",
@@ -107,7 +139,7 @@ export function CommandPalette({
       id: `lab-${t.id}`,
       group: "Lab Simulators",
       title: `${t.num} · ${t.title}`,
-      subtitle: `${t.coreAlgorithms.slice(0, 3).join(", ")} · API :${t.apiPort}`,
+      subtitle: `${t.coreAlgorithms.slice(0, 3).join(", ")} · ${t.springTech}`,
       keywords: `${t.id} ${t.title} ${t.coreAlgorithms.join(" ")} ${t.backingInfra} ${t.springTech} ${t.failureModes.join(" ")}`,
       accent: ACCENT_STYLES[t.accent].text,
       icon: "lab",
@@ -197,12 +229,57 @@ export function CommandPalette({
       },
     ];
 
+    const resourceItems: CommandItem[] = LEARNING_RESOURCES.filter((r) => r.featured && r.url).map(
+      (r) => ({
+        id: `res-${r.id}`,
+        group: "Featured Readings & Videos",
+        title: r.title,
+        subtitle: `${r.type} · ${r.author} · ${r.duration}`,
+        keywords: `${r.title} ${r.author} ${r.type} ${r.topicId} ${r.summary}`,
+        accent: "text-sky-400",
+        icon: "resource",
+        run: () => {
+          if (r.url) window.open(r.url, "_blank", "noopener,noreferrer");
+        },
+      })
+    );
+
+    const textScaleItems: CommandItem[] = [
+      {
+        id: "ts-md",
+        group: "Text Size",
+        title: "Text Size: Standard (16px)",
+        subtitle: "Default comfortable developer typography scale",
+        keywords: "font text size standard medium default a 16px",
+        icon: "textsize",
+        run: () => onSetTextScale("md"),
+      },
+      {
+        id: "ts-lg",
+        group: "Text Size",
+        title: "Text Size: Large (17.5px)",
+        subtitle: "Roomier reading scale for long concept guides",
+        keywords: "font text size large big zoom a+",
+        icon: "textsize",
+        run: () => onSetTextScale("lg"),
+      },
+      {
+        id: "ts-xl",
+        group: "Text Size",
+        title: "Text Size: Extra Large (19px)",
+        subtitle: "Maximum comfort scale for presentations & deep reading",
+        keywords: "font text size xl extra large huge zoom a++",
+        icon: "textsize",
+        run: () => onSetTextScale("xl"),
+      },
+    ];
+
     const actionItems: CommandItem[] = [
       {
         id: "act-export",
         group: "Actions",
         title: "Export Mastery Progress JSON",
-        subtitle: "Download your completed labs and quiz answers",
+        subtitle: "Download your completed labs, resources, and quiz answers",
         keywords: "export download json backup progress",
         icon: "export",
         run: onExportProgress,
@@ -211,15 +288,22 @@ export function CommandPalette({
         id: "act-reset",
         group: "Actions",
         title: "Reset All Progress",
-        subtitle: "Clear localStorage mastery & quiz score history",
+        subtitle: "Clear localStorage mastery, bookmarks & quiz score history",
         keywords: "reset clear delete wipe progress",
         icon: "reset",
         run: onResetProgress,
       },
     ];
 
-    return [...navItems, ...labItems, ...scenarioItems, ...actionItems];
-  }, [onNavigate, onLaunchScenario, onExportProgress, onResetProgress]);
+    return [
+      ...navItems,
+      ...labItems,
+      ...scenarioItems,
+      ...resourceItems,
+      ...textScaleItems,
+      ...actionItems,
+    ];
+  }, [onNavigate, onLaunchScenario, onSetTextScale, onExportProgress, onResetProgress]);
 
   const filtered = useMemo(() => {
     if (!query.trim()) return items;
@@ -257,7 +341,9 @@ export function CommandPalette({
         setActiveIndex((prev) => (filtered.length ? (prev + 1) % filtered.length : 0));
       } else if (e.key === "ArrowUp") {
         e.preventDefault();
-        setActiveIndex((prev) => (filtered.length ? (prev - 1 + filtered.length) % filtered.length : 0));
+        setActiveIndex((prev) =>
+          filtered.length ? (prev - 1 + filtered.length) % filtered.length : 0
+        );
       } else if (e.key === "Enter" && filtered[activeIndex]) {
         e.preventDefault();
         filtered[activeIndex].run();
@@ -286,18 +372,24 @@ export function CommandPalette({
   });
 
   const renderIcon = (icon: CommandItem["icon"], accent?: string) => {
-    const cls = `h-4 w-4 shrink-0 ${accent ?? "text-slate-400"}`;
+    const cls = `h-4 w-4 shrink-0 ${accent ?? "text-slate-300"}`;
     switch (icon) {
       case "overview":
         return <LayoutGrid className={cls} />;
       case "matrix":
         return <Table2 className={cls} />;
+      case "library":
+        return <BookMarked className={cls} />;
       case "quiz":
         return <Brain className={cls} />;
       case "lab":
         return <FlaskConical className={cls} />;
       case "scenario":
         return <Zap className={cls} />;
+      case "resource":
+        return <ExternalLink className={cls} />;
+      case "textsize":
+        return <Type className={cls} />;
       case "export":
         return <Download className={cls} />;
       case "reset":
@@ -307,7 +399,7 @@ export function CommandPalette({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-slate-950/75 px-4 pt-[12vh] backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-slate-950/75 px-4 pt-[10vh] backdrop-blur-sm"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -317,35 +409,35 @@ export function CommandPalette({
         className="w-full max-w-2xl overflow-hidden rounded-2xl border border-slate-700/80 bg-[#0d1322] shadow-2xl shadow-black/70 animate-fade-in"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center gap-3 border-b border-slate-800/80 px-4 py-3.5">
-          <Search className="h-4 w-4 text-sky-400 shrink-0" />
+        <div className="flex items-center gap-3 border-b border-slate-800/80 px-4 py-4">
+          <Search className="h-5 w-5 shrink-0 text-sky-400" />
           <input
             ref={inputRef}
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Jump to lab, failure scenario, quiz, matrix, or action..."
-            className="w-full bg-transparent text-sm text-slate-100 placeholder-slate-500 outline-none"
+            placeholder="Jump to lab, concept guide, paper, video, or text size..."
+            className="w-full bg-transparent text-sm text-slate-100 placeholder-slate-400 outline-none"
           />
           <button
             type="button"
             onClick={onClose}
-            className="rounded-md p-1 text-slate-400 hover:bg-slate-800 hover:text-slate-200"
+            className="rounded-md p-1.5 text-slate-400 hover:bg-slate-800 hover:text-slate-100"
             aria-label="Close command palette"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        <div ref={listRef} className="max-h-[55vh] overflow-y-auto p-2">
+        <div ref={listRef} className="max-h-[58vh] overflow-y-auto p-2">
           {filtered.length === 0 ? (
-            <div className="py-12 text-center text-sm text-slate-500">
-              No matches for <span className="font-mono text-slate-300">&ldquo;{query}&rdquo;</span>
+            <div className="py-12 text-center text-sm text-slate-400">
+              No matches for <span className="font-mono text-slate-200">&ldquo;{query}&rdquo;</span>
             </div>
           ) : (
             grouped.map((g) => (
               <div key={g.group} className="mb-2 last:mb-0">
-                <div className="px-3 py-1.5 text-[10px] font-semibold uppercase tracking-widest text-slate-500">
+                <div className="px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-slate-400">
                   {g.group}
                 </div>
                 {g.entries.map(({ item, flatIndex }) => {
@@ -362,8 +454,8 @@ export function CommandPalette({
                       }}
                       className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-colors ${
                         isActive
-                          ? "bg-sky-500/15 text-slate-50 ring-1 ring-sky-500/35"
-                          : "text-slate-300 hover:bg-slate-800/60"
+                          ? "bg-sky-500/15 text-white ring-1 ring-sky-500/35"
+                          : "text-slate-200 hover:bg-slate-800/60"
                       }`}
                     >
                       {renderIcon(item.icon, item.accent)}
@@ -371,7 +463,7 @@ export function CommandPalette({
                         <div className="truncate text-sm font-medium">{item.title}</div>
                         <div className="truncate text-xs text-slate-400">{item.subtitle}</div>
                       </div>
-                      {isActive && <CornerDownLeft className="h-3.5 w-3.5 shrink-0 text-sky-400" />}
+                      {isActive && <CornerDownLeft className="h-4 w-4 shrink-0 text-sky-400" />}
                     </button>
                   );
                 })}
@@ -380,19 +472,19 @@ export function CommandPalette({
           )}
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-800/80 bg-[#060911]/80 px-4 py-2 text-[11px] text-slate-500">
-          <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-800/80 bg-[#060911]/85 px-4 py-2.5 text-xs text-slate-400">
+          <div className="flex items-center gap-4">
             <span className="inline-flex items-center gap-1">
-              <ArrowUp className="h-3 w-3" />
-              <ArrowDown className="h-3 w-3" /> navigate
+              <ArrowUp className="h-3.5 w-3.5" />
+              <ArrowDown className="h-3.5 w-3.5" /> navigate
             </span>
             <span className="inline-flex items-center gap-1">
-              <CornerDownLeft className="h-3 w-3" /> run
+              <CornerDownLeft className="h-3.5 w-3.5" /> run
             </span>
             <span className="inline-flex items-center gap-1 font-mono">ESC close</span>
           </div>
-          <span className="inline-flex items-center gap-1 font-mono text-slate-400">
-            <Command className="h-3 w-3" /> K
+          <span className="inline-flex items-center gap-1 font-mono text-slate-300">
+            <Command className="h-3.5 w-3.5" /> K
           </span>
         </div>
       </div>

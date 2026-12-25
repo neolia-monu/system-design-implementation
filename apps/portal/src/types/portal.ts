@@ -7,7 +7,22 @@ export type TopicId =
   | "06-distributed-locking"
   | "07-sharding";
 
-export type ViewId = "overview" | "matrix" | "quiz" | TopicId;
+export type AccentColor =
+  | "emerald"
+  | "amber"
+  | "sky"
+  | "violet"
+  | "rose"
+  | "cyan"
+  | "indigo";
+
+export type ViewId = "overview" | "matrix" | "library" | "quiz" | TopicId;
+
+export type TextScale = "md" | "lg" | "xl";
+
+export type ResourceType = "VIDEO" | "PAPER" | "BLOG" | "DOCS" | "BOOK";
+
+export type ResourceDifficulty = "CORE" | "DEEP_DIVE";
 
 export type ScenarioId =
   | "stampede"
@@ -25,7 +40,7 @@ export interface TopicMeta {
   title: string;
   shortTitle: string;
   tagline: string;
-  accent: "emerald" | "amber" | "sky" | "violet" | "rose" | "cyan" | "indigo";
+  accent: AccentColor;
   apiPort: number;
   uiPort: number;
   infraPorts: string;
@@ -54,10 +69,37 @@ export interface QuizQuestion {
   explanation: string;
 }
 
+export interface LearningResource {
+  id: string;
+  topicId: TopicId;
+  title: string;
+  author: string;
+  type: ResourceType;
+  difficulty: ResourceDifficulty;
+  duration: string;
+  url?: string;
+  summary: string;
+  keyTakeaway: string;
+  featured?: boolean;
+}
+
+export interface TopicGuide {
+  topicId: TopicId;
+  overview: string[];
+  requestFlow: string[];
+  rulesOfThumb: { metric: string; value: string; note: string }[];
+  caseStudy: { company: string; title: string; summary: string };
+  whenToUse: string[];
+  whenNotToUse: string[];
+  interviewQA: { question: string; answer: string }[];
+}
+
 export interface MasteryProgress {
   version: 1;
   completedTopics: TopicId[];
   quizAnswers: Record<string, number>;
+  completedResources: string[];
+  bookmarkedResources: string[];
   updatedAt: string;
 }
 

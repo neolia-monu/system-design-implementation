@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: "Inter", "Geist", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-mono: "JetBrains Mono", "Geist Mono", "Cascadia Code", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-sans: var(--font-inter), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 :root {
@@ -12,12 +12,25 @@
   --border-subtle: rgba(30, 41, 59, 0.8);
 }
 
+html[data-text-scale="md"] {
+  font-size: 16px;
+}
+
+html[data-text-scale="lg"] {
+  font-size: 17.5px;
+}
+
+html[data-text-scale="xl"] {
+  font-size: 19px;
+}
+
 html,
 body {
   background-color: var(--bg-canvas);
-  color: #e2e8f0;
+  color: #edf2f7;
   font-family: var(--font-sans);
   overflow-x: hidden;
+  line-height: 1.55;
 }
 
 /* Soft studio grid backdrop */
@@ -32,12 +45,12 @@ body {
 
 .studio-card {
   background-color: #0d1322;
-  border: 1px solid rgba(30, 41, 59, 0.8);
+  border: 1px solid rgba(30, 41, 59, 0.85);
 }
 
 .studio-card-hover {
   background-color: #0d1322;
-  border: 1px solid rgba(30, 41, 59, 0.8);
+  border: 1px solid rgba(30, 41, 59, 0.85);
   transition: border-color 150ms ease, background-color 150ms ease, transform 150ms ease;
 }
 
@@ -48,8 +61,8 @@ body {
 
 /* Custom thin scrollbars */
 ::-webkit-scrollbar {
-  width: 7px;
-  height: 7px;
+  width: 8px;
+  height: 8px;
 }
 
 ::-webkit-scrollbar-track {
@@ -109,8 +122,8 @@ input[type="range"].telemetry-slider {
 input[type="range"].telemetry-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 15px;
-  height: 15px;
+  width: 16px;
+  height: 16px;
   border-radius: 9999px;
   background: #38bdf8;
   border: 2px solid #060911;
@@ -124,8 +137,8 @@ input[type="range"].telemetry-slider::-webkit-slider-thumb:hover {
 }
 
 input[type="range"].telemetry-slider::-moz-range-thumb {
-  width: 15px;
-  height: 15px;
+  width: 16px;
+  height: 16px;
   border-radius: 9999px;
   background: #38bdf8;
   border: 2px solid #060911;

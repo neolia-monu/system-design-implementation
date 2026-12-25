@@ -41,7 +41,7 @@ export function MessageQueuesSimulator({ scenarioTrigger }: MessageQueuesSimulat
         const [head, ...rest] = prev;
         if (head.poison) {
           if (head.retries < 2) {
-            setLastEvent(`Retry ${head.retries + 1}/2 failed for ${head.id} (poison JSON) — requeuing...`);
+            setLastEvent(`Retry ${head.retries + 1}/2 failed for ${head.id} (poison JSON) â€” requeuing...`);
             return [...rest, { ...head, retries: head.retries + 1 }];
           } else {
             setDlq((d) => [head, ...d]);
@@ -205,7 +205,7 @@ export function MessageQueuesSimulator({ scenarioTrigger }: MessageQueuesSimulat
           </button>
         </div>
 
-        <p className="font-mono text-[11px] text-cyan-300/90">{lastEvent}</p>
+        <p className="font-mono text-xs text-cyan-300/90">{lastEvent}</p>
       </div>
 
       {/* Inline SVG Pipeline */}
@@ -214,14 +214,14 @@ export function MessageQueuesSimulator({ scenarioTrigger }: MessageQueuesSimulat
           {/* Producer */}
           <rect x="18" y="80" width="110" height="60" rx="12" fill="#060911" stroke="#38bdf8" strokeWidth="1.6" />
           <text x="73" y="106" textAnchor="middle" fill="#e2e8f0" fontSize="11.5" fontWeight="700">Producer</text>
-          <text x="73" y="124" textAnchor="middle" fill="#64748b" fontSize="9.5" fontFamily="monospace">Order API</text>
+          <text x="73" y="124" textAnchor="middle" fill="#64748b" fontSize="10.5" fontFamily="monospace">Order API</text>
 
           <line x1="128" y1="110" x2="178" y2="110" stroke="#38bdf8" strokeWidth="2" strokeDasharray="5 5" className="animate-flow-dash" />
 
           {/* Exchange */}
           <polygon points="235,62 292,110 235,158 178,110" fill="#0b1628" stroke="#22d3ee" strokeWidth="1.8" />
           <text x="235" y="106" textAnchor="middle" fill="#67e8f9" fontSize="10.5" fontWeight="700" fontFamily="monospace">{exchange}</text>
-          <text x="235" y="122" textAnchor="middle" fill="#94a3b8" fontSize="8.5">Exchange</text>
+          <text x="235" y="122" textAnchor="middle" fill="#94a3b8" fontSize="10">Exchange</text>
 
           {/* Main Queue Path */}
           <path d="M 292 110 C 330 110, 330 62, 368 62" fill="none" stroke="#22d3ee" strokeWidth="1.8" strokeDasharray="5 5" className="animate-flow-dash-slow" />
@@ -255,7 +255,7 @@ export function MessageQueuesSimulator({ scenarioTrigger }: MessageQueuesSimulat
           <text x="455" y="153" textAnchor="middle" fill={exchange === "FANOUT" ? "#ddd6fe" : "#475569"} fontSize="10" fontWeight="700" fontFamily="monospace">
             email.fanout ({emailQueue.length})
           </text>
-          <text x="455" y="170" textAnchor="middle" fill="#64748b" fontSize="8.5" fontFamily="monospace">
+          <text x="455" y="170" textAnchor="middle" fill="#64748b" fontSize="10" fontFamily="monospace">
             {exchange === "FANOUT" ? "BROADCAST ACTIVE" : "unbind (direct mode)"}
           </text>
 
@@ -265,8 +265,8 @@ export function MessageQueuesSimulator({ scenarioTrigger }: MessageQueuesSimulat
           <text x="667" y="57" textAnchor="middle" fill={paused ? "#fcd34d" : "#6ee7b7"} fontSize="10.5" fontWeight="700">
             {paused ? "CONSUMER PAUSED" : "Consumers (ACK)"}
           </text>
-          <text x="667" y="76" textAnchor="middle" fill="#94a3b8" fontSize="9.5" fontFamily="monospace">
-            ok={processed} · dup={duplicates}
+          <text x="667" y="76" textAnchor="middle" fill="#94a3b8" fontSize="10.5" fontFamily="monospace">
+            ok={processed} Â· dup={duplicates}
           </text>
 
           {/* DLQ */}
@@ -275,7 +275,7 @@ export function MessageQueuesSimulator({ scenarioTrigger }: MessageQueuesSimulat
           <text x="667" y="155" textAnchor="middle" fill="#fda4af" fontSize="10.5" fontWeight="700" fontFamily="monospace">
             orders.dlq ({dlq.length})
           </text>
-          <text x="667" y="172" textAnchor="middle" fill="#fb7185" fontSize="8.5" fontFamily="monospace">
+          <text x="667" y="172" textAnchor="middle" fill="#fb7185" fontSize="10" fontFamily="monospace">
             after 2 retries
           </text>
         </svg>
