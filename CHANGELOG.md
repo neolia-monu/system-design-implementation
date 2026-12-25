@@ -5,6 +5,30 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2026-12-25
+
+### Added
+- **Unified System Design Labs Portal (`apps/portal`, #1)**: Next.js `16.5.3` cloud-ready studio covering all 7 labs (`01-caching` through `07-sharding`) with zero backend required on Vercel:
+  - 7 interactive client-side simulators (caching strategies/stampede/penetration, rate limiting & 2x boundary spike, load balancing & failover, circular consistent hashing ring, message queues/DLQ/idempotency, Redlock quorum & Kleppmann GC-pause split-brain, sharding/skew/replication lag & RYOW).
+  - On-demand **Local Backend Connector** (probes `http://localhost:808X/api/v1/health` only when clicked, with copyable quick-start commands and standalone UI links).
+  - Global **Command Palette** (`Ctrl+K` / `Cmd+K`) with fuzzy search and keyboard navigation.
+  - Sortable/filterable **7-Topic Architecture Comparison Matrix**.
+  - Cross-topic **21-Question Quiz Arena** (3 per topic) with domain filters, instant explanations, score breakdown, and retry mode.
+  - `localStorage` **Mastery Progress Bar** with JSON export/import.
+- **`01-caching` UX Upgrades (#2)**:
+  - `Ctrl+K` / `Cmd+K` Command Palette modal with fuzzy search across tabs, cache controls, presets, and exports.
+  - Keyboard shortcuts (`1`–`4` to switch tabs, ignored while typing in inputs/modals).
+  - 4 one-click Scenario Presets (*High-Read E-Commerce*, *Write-Heavy Inventory*, *Thundering Herd Shield*, *Penetration Guard*).
+  - Configurable Telemetry Polling Controls (`1s` / `2s` / `5s` / `Paused`).
+  - Telemetry report export in **JSON** and **Markdown**.
+  - RedisInsight (`http://localhost:5540`) quick link in the header and command palette.
+- **GitHub Actions CI (`.github/workflows/ci.yml`, #4)**: Automated pipeline running `apps/portal` typecheck + production build and Maven unit tests across all 7 Spring Boot `4.2.1` backends.
+
+### Fixed
+- **UI Polish (#3)**:
+  - `03-load-balancing` (`TopologyDiagram.tsx`): widened the `SPRING CLOUD LOAD BALANCER` SVG box so `localhost:8083 • Auto-failover retry (max 3)` renders with clean padding.
+  - `06-distributed-locking` (`LabsTab.tsx`): rendered quorum rollback entries with a distinct `ROLLED BACK` badge instead of `GRANTED`.
+
 ## [1.0.0] - 2026-12-20
 
 ### Added

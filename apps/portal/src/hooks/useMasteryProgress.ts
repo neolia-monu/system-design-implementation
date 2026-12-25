@@ -1,0 +1,149 @@
+"use client";
+
+import { useCallback, useEffect, useState } from "react";
+import type { MasteryProgress, TopicId } from "@/types/portal";
+import { TOPICS } from "@/data/topics";
+
+const STORAGE_KEY = "sd-labs-portal-mastery-v1";
+
+const DEFAULT_PROGRESS: MasteryProgress = {
+  version: 1,
+  completedTopics: [],
+  quizAnswers: {},
+  updatedAt: new Date().toISOString(),
+};
+
+const VALID_TOPICS = new Set<string>(TOPICS.map((t) => t.id));
+
+function parseImportedProgress(raw: unknown): MasteryProgress | null {
+  if (!raw || typeof raw !== "object") return null;
+  const candidate = raw as Record<string, unknown>;
+  const rawTopics = Array.isArray(candidate.completedTopics)
+    ? candidate.completedTopics.filter((t): t is TopicId => typeof t === "string" && VALID_TOPICS.has(t))
+    : [];
+  const rawAnswers: Record<string, number> = {};
+  if (candidate.quizAnswers && typeof candidate.quizAnswers === "object") {
+    for (const [k, v] of Object.entries(candidate.quizAnswers as Record<string, unknown>)) {
+      if (typeof v === "number" && Number.isInteger(v) && v >= 0 && v <= 3) {
+        rawAnswers[k] = v;
+      }
+    }
+  }
+  return {
+    version: 1,
+    completedTopics: Array.from(new Set(rawTopics)),
+    quizAnswers: rawAnswers,
+    updatedAt: new Date().toISOString(),
+  };
+}
+
+export function useMasteryProgress() {
+  const [progress, setProgress] = useState<MasteryProgress>(DEFAULT_PROGRESS);
+  const [hydrated, setHydrated] = useState(false);
+
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = parseImportedProgress(JSON.parse(saved));
+        if (parsed) setProgress(parsed);
+      }
+    } catch {
+      // Ignore corrupt localStorage payloads
+    } finally {
+      setHydrated(true);
+    }
+  }, []);
+
+  const persist = useCallback((next: MasteryProgress) => {
+    setProgress(next);
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+    } catch {
+      // Ignore quota errors
+    }
+  }, []);
+
+  const toggleTopicComplete = useCallback(
+    (topicId: TopicId) => {
+      const exists = progress.completedTopics.includes(topicId);
+      const completedTopics = exists
+        ? progress.completedTopics.filter((id) => id !== topicId)
+        : [...progress.completedTopics, topicId];
+      persist({ ...progress, completedTopics, updatedAt: new Date().toISOString() });
+    },
+    [progress, persist]
+  );
+
+  const recordQuizAnswer = useCallback(
+    (questionId: string, optionIndex: number) => {
+      persist({
+        ...progress,
+        quizAnswers: { ...progress.quizAnswers, [questionId]: optionIndex },
+        updatedAt: new Date().toISOString(),
+      });
+    },
+    [progress, persist]
+  );
+
+  const clearQuizAnswers = useCallback(
+    (questionIds?: string[]) => {
+      if (!questionIds) {
+        persist({ ...progress, quizAnswers: {}, updatedAt: new Date().toISOString() });
+        return;
+      }
+      const nextAnswers = { ...progress.quizAnswers };
+      for (const id of questionIds) {
+        delete nextAnswers[id];
+      }
+      persist({ ...progress, quizAnswers: nextAnswers, updatedAt: new Date().toISOString() });
+    },
+    [progress, persist]
+  );
+
+  const resetAllProgress = useCallback(() => {
+    persist({
+      version: 1,
+      completedTopics: [],
+      quizAnswers: {},
+      updatedAt: new Date().toISOString(),
+    });
+  }, [persist]);
+
+  const exportProgressJson = useCallback(() => {
+    const blob = new Blob([JSON.stringify(progress, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `system-design-labs-mastery-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }, [progress]);
+
+  const importProgressJson = useCallback(
+    (text: string): { ok: boolean; error?: string } => {
+      try {
+        const parsed = parseImportedProgress(JSON.parse(text));
+        if (!parsed) {
+          return { ok: false, error: "Invalid mastery progress JSON format." };
+        }
+        persist(parsed);
+        return { ok: true };
+      } catch {
+        return { ok: false, error: "Could not parse JSON file." };
+      }
+    },
+    [persist]
+  );
+
+  return {
+    progress,
+    hydrated,
+    toggleTopicComplete,
+    recordQuizAnswer,
+    clearQuizAnswers,
+    resetAllProgress,
+    exportProgressJson,
+    importProgressJson,
+  };
+}

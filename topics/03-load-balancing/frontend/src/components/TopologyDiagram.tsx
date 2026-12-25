@@ -89,7 +89,7 @@ export function TopologyDiagram({
 
           {/* Client -> LB route line */}
           <path
-            d="M 195 155 L 330 155"
+            d="M 195 155 L 305 155"
             fill="none"
             stroke="#38bdf8"
             strokeWidth={activeNodeId ? "3" : "2"}
@@ -114,7 +114,7 @@ export function TopologyDiagram({
             const palette = NODE_COLORS[node.id] ?? NODE_COLORS["node-1"];
             const isActive = activeNodeId === node.id;
             const isDown = !node.healthy || node.circuitState === "OPEN";
-            const d = `M 560 155 C 625 155, 610 ${targetY}, 660 ${targetY}`;
+            const d = `M 585 155 C 628 155, 618 ${targetY}, 660 ${targetY}`;
             return (
               <g key={`link-${node.id}`}>
                 <path
@@ -181,9 +181,9 @@ export function TopologyDiagram({
           </g>
 
           {/* Load Balancer Box */}
-          <g transform="translate(330, 96)">
+          <g transform="translate(305, 96)">
             <rect
-              width="230"
+              width="280"
               height="112"
               rx="14"
               fill="#0f172a"
@@ -191,7 +191,7 @@ export function TopologyDiagram({
               strokeWidth="2"
             />
             <text
-              x="115"
+              x="140"
               y="26"
               textAnchor="middle"
               fill="#38bdf8"
@@ -202,7 +202,7 @@ export function TopologyDiagram({
               SPRING CLOUD LOAD BALANCER
             </text>
             <text
-              x="115"
+              x="140"
               y="46"
               textAnchor="middle"
               fill="#e2e8f0"
@@ -212,10 +212,10 @@ export function TopologyDiagram({
             >
               {algorithm}
             </text>
-            <rect x="18" y="60" width="194" height="20" rx="5" fill="#1e293b" />
+            <rect x="26" y="59" width="228" height="22" rx="5" fill="#1e293b" />
             <text
-              x="115"
-              y="74"
+              x="140"
+              y="73"
               textAnchor="middle"
               fill="#94a3b8"
               fontSize="9.5"
@@ -224,11 +224,11 @@ export function TopologyDiagram({
               Resilience4j CB: {circuitBreakerEnabled ? "ENABLED" : "BYPASSED"}
             </text>
             <text
-              x="115"
-              y="98"
+              x="140"
+              y="97"
               textAnchor="middle"
               fill="#64748b"
-              fontSize="9.5"
+              fontSize="9"
               fontFamily="monospace"
             >
               localhost:8083 · Auto-failover retry (max 3)

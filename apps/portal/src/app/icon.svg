@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0d1322"/>
+      <stop offset="100%" stop-color="#060911"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="12" y1="12" x2="52" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#bg)"/>
+  <rect x="1" y="1" width="62" height="62" rx="13" stroke="#1e293b" stroke-width="2"/>
+  <path d="M22 20L32 14L42 20V32L32 38L22 32V20Z" stroke="url(#accent)" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="32" cy="14" r="3" fill="#38bdf8"/>
+  <circle cx="42" cy="20" r="3" fill="#818cf8"/>
+  <circle cx="22" cy="20" r="3" fill="#38bdf8"/>
+  <circle cx="32" cy="38" r="3" fill="#34d399"/>
+  <path d="M18 46L32 38L46 46" stroke="#34d399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="18" cy="46" r="3.2" fill="#0d1322" stroke="#34d399" stroke-width="2"/>
+  <circle cx="46" cy="46" r="3.2" fill="#0d1322" stroke="#f59e0b" stroke-width="2"/>
+  <circle cx="32" cy="26" r="3.5" fill="url(#accent)"/>
+</svg>

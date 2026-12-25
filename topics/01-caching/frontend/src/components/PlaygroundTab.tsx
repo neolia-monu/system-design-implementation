@@ -3,17 +3,21 @@
 import { useMemo, useState } from "react";
 import {
   Activity,
+  Check,
   ChevronDown,
   ChevronRight,
   Clock,
   Database,
+  DatabaseZap,
   Edit3,
   Eye,
   Plus,
   Search,
   Shield,
   ShieldAlert,
+  ShoppingCart,
   Sliders,
+  Sparkles,
   Trash2,
   Zap,
 } from "lucide-react";
@@ -27,11 +31,60 @@ import type {
 import {
   EVICTION_POLICIES,
   MAX_MEMORY_OPTIONS,
+  SCENARIO_PRESETS,
   STRATEGIES,
   getStatusStyle,
+  isPresetActive,
+  type ScenarioPreset,
 } from "@/lib/constants";
 import { formatCurrency, formatMs, formatTime, formatTtl } from "@/lib/format";
 import { ArchitectureDiagram } from "./ArchitectureDiagram";
+
+const PRESET_ICONS: Record<string, typeof ShoppingCart> = {
+  "high-read-ecommerce": ShoppingCart,
+  "write-heavy-inventory": DatabaseZap,
+  "thundering-herd-shield": Shield,
+  "penetration-guard": ShieldAlert,
+};
+
+const PRESET_ACCENT_CLASSES: Record<
+  ScenarioPreset["accent"],
+  {
+    activeCard: string;
+    activeIcon: string;
+    activeBadge: string;
+    hoverBorder: string;
+  }
+> = {
+  sky: {
+    activeCard:
+      "border-sky-500/60 bg-sky-500/15 shadow-[0_0_16px_rgba(56,189,248,0.12)]",
+    activeIcon: "border-sky-500/40 bg-sky-500/15 text-sky-300",
+    activeBadge: "border-sky-500/40 bg-sky-500/20 text-sky-200",
+    hoverBorder: "hover:border-sky-500/40",
+  },
+  cyan: {
+    activeCard:
+      "border-cyan-500/60 bg-cyan-500/15 shadow-[0_0_16px_rgba(34,211,238,0.12)]",
+    activeIcon: "border-cyan-500/40 bg-cyan-500/15 text-cyan-300",
+    activeBadge: "border-cyan-500/40 bg-cyan-500/20 text-cyan-200",
+    hoverBorder: "hover:border-cyan-500/40",
+  },
+  teal: {
+    activeCard:
+      "border-teal-500/60 bg-teal-500/15 shadow-[0_0_16px_rgba(45,212,191,0.12)]",
+    activeIcon: "border-teal-500/40 bg-teal-500/15 text-teal-300",
+    activeBadge: "border-teal-500/40 bg-teal-500/20 text-teal-200",
+    hoverBorder: "hover:border-teal-500/40",
+  },
+  violet: {
+    activeCard:
+      "border-violet-500/60 bg-violet-500/15 shadow-[0_0_16px_rgba(167,139,250,0.12)]",
+    activeIcon: "border-violet-500/40 bg-violet-500/15 text-violet-300",
+    activeBadge: "border-violet-500/40 bg-violet-500/20 text-violet-200",
+    hoverBorder: "hover:border-violet-500/40",
+  },
+};
 
 interface PlaygroundTabProps {
   config: CacheConfig;
@@ -140,6 +193,98 @@ export function PlaygroundTab({
 
   return (
     <div className="space-y-4">
+      {/* One-Click Scenario Presets Bar */}
+      <section className="rounded-xl border border-slate-800/80 bg-slate-900/70 p-3.5">
+        <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <Sparkles className="h-3.5 w-3.5 text-sky-400" />
+            <h2 className="text-xs font-semibold text-slate-100">
+              Scenario Presets
+            </h2>
+            <span className="font-mono text-[10px] text-slate-500">
+              One-click workload profiles
+            </span>
+          </div>
+          <span className="font-mono text-[10px] text-slate-500">
+            Tip: press <kbd className="rounded border border-slate-700 bg-slate-950 px-1 py-0.2 text-slate-400">Ctrl+K</kbd> to apply from anywhere
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-4">
+          {SCENARIO_PRESETS.map((preset) => {
+            const active = isPresetActive(config, preset);
+            const Icon = PRESET_ICONS[preset.id] ?? Sparkles;
+            const styles = PRESET_ACCENT_CLASSES[preset.accent];
+
+            return (
+              <button
+                key={preset.id}
+                type="button"
+                disabled={!apiOnline || configSaving}
+                onClick={() =>
+                  onUpdateConfig(preset.config, `Preset → ${preset.name}`)
+                }
+                aria-pressed={active}
+                className={`group flex flex-col justify-between rounded-lg border p-2.5 text-left transition-all cursor-pointer disabled:cursor-not-allowed disabled:opacity-55 ${
+                  active
+                    ? styles.activeCard
+                    : `border-slate-800 bg-slate-950/60 hover:bg-slate-800/50 ${styles.hoverBorder}`
+                }`}
+              >
+                <div>
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="flex items-center gap-2 min-w-0">
+                      <span
+                        className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md border ${
+                          active
+                            ? styles.activeIcon
+                            : "border-slate-800 bg-slate-900 text-slate-400 group-hover:text-slate-200"
+                        }`}
+                      >
+                        <Icon className="h-3.5 w-3.5" />
+                      </span>
+                      <span
+                        className={`truncate text-xs font-semibold ${
+                          active ? "text-slate-50" : "text-slate-200"
+                        }`}
+                      >
+                        {preset.name}
+                      </span>
+                    </div>
+                    {active ? (
+                      <span
+                        className={`inline-flex shrink-0 items-center gap-0.5 rounded-full border px-1.5 py-0.2 font-mono text-[9px] font-semibold ${styles.activeBadge}`}
+                      >
+                        <Check className="h-2.5 w-2.5" />
+                        Active
+                      </span>
+                    ) : null}
+                  </div>
+                  <p className="mt-1.5 text-[10px] leading-snug text-slate-400">
+                    {preset.description}
+                  </p>
+                </div>
+
+                <div className="mt-2 flex flex-wrap gap-1">
+                  {preset.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className={`rounded px-1.5 py-0.5 font-mono text-[9px] ${
+                        active
+                          ? "bg-slate-950/60 text-slate-200 border border-white/10"
+                          : "bg-slate-900 text-slate-400 border border-slate-800/80"
+                      }`}
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      </section>
+
       {/* Top Grid: Control Plane + Live Architecture Diagram */}
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-12">
         {/* Control Plane */}

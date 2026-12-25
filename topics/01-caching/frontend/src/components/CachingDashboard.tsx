@@ -2,12 +2,33 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
+  DatabaseZap,
+  Download,
+  ExternalLink,
+  FileText,
+  Flame,
   FlaskConical,
   GraduationCap,
   KeyRound,
   LayoutDashboard,
+  Power,
+  RotateCcw,
+  Shield,
+  ShieldAlert,
+  ShoppingCart,
+  Trash2,
 } from "lucide-react";
 import { api } from "@/lib/api";
+import {
+  REDIS_INSIGHT_URL,
+  SCENARIO_PRESETS,
+  isPresetActive,
+} from "@/lib/constants";
+import {
+  buildMarkdownReport,
+  buildTelemetrySnapshot,
+  downloadTelemetryJson,
+} from "@/lib/export";
 import type {
   ApiTraceResponse,
   BenchmarkExperimentResult,
@@ -22,7 +43,8 @@ import type {
   UpdateProductInput,
 } from "@/lib/types";
 import { formatMs } from "@/lib/format";
-import { Header } from "./Header";
+import { Header, type PollIntervalOption } from "./Header";
+import { CommandPalette, type CommandItem } from "./CommandPalette";
 import { KpiStrip } from "./KpiStrip";
 import { PlaygroundTab } from "./PlaygroundTab";
 import { InspectorTab } from "./InspectorTab";
@@ -32,6 +54,13 @@ import { ProductModal } from "./ProductModal";
 import { ToastStack, type ToastMessage, type ToastTone } from "./Toast";
 
 type TabId = "playground" | "inspector" | "experiments" | "learn";
+
+const PRESET_ICONS: Record<string, typeof ShoppingCart> = {
+  "high-read-ecommerce": ShoppingCart,
+  "write-heavy-inventory": DatabaseZap,
+  "thundering-herd-shield": Shield,
+  "penetration-guard": ShieldAlert,
+};
 
 const DEFAULT_CONFIG: CacheConfig = {
   cacheEnabled: true,
@@ -77,10 +106,14 @@ export function CachingDashboard() {
     () => new Map()
   );
 
-  // Modal state
+  // Modal & Command Palette state
   const [modalMode, setModalMode] = useState<"create" | "edit" | null>(null);
   const [editingProduct, setEditingProduct] = useState<Product | null>(null);
   const [modalSaving, setModalSaving] = useState(false);
+  const [paletteOpen, setPaletteOpen] = useState(false);
+
+  // Telemetry polling interval (null = Paused)
+  const [pollIntervalMs, setPollIntervalMs] = useState<PollIntervalOption>(2000);
 
   // Toasts
   const toastCounterRef = useRef(0);
@@ -173,14 +206,61 @@ export function CachingDashboard() {
     [syncKeys]
   );
 
-  // Initial load + 2s polling (graceful when offline)
+  // Initial load on mount
   useEffect(() => {
     refreshTelemetry(true);
+  }, [refreshTelemetry]);
+
+  // Configurable telemetry polling (graceful when offline or paused)
+  useEffect(() => {
+    if (pollIntervalMs === null) return;
     const id = window.setInterval(() => {
       refreshTelemetry(false);
-    }, 2000);
+    }, pollIntervalMs);
     return () => window.clearInterval(id);
-  }, [refreshTelemetry]);
+  }, [pollIntervalMs, refreshTelemetry]);
+
+  // Global keyboard shortcuts: Ctrl/Cmd+K palette toggle, 1-4 tab switching
+  useEffect(() => {
+    const tabByKey: Record<string, TabId> = {
+      "1": "playground",
+      "2": "inspector",
+      "3": "experiments",
+      "4": "learn",
+    };
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setPaletteOpen((prev) => !prev);
+        return;
+      }
+
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (paletteOpen || modalMode !== null) return;
+
+      const target = e.target as HTMLElement | null;
+      if (target) {
+        const tag = target.tagName;
+        if (
+          tag === "INPUT" ||
+          tag === "TEXTAREA" ||
+          tag === "SELECT" ||
+          target.isContentEditable
+        ) {
+          return;
+        }
+      }
+
+      const nextTab = tabByKey[e.key];
+      if (nextTab) {
+        setActiveTab(nextTab);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [paletteOpen, modalMode]);
 
   // 1-second local TTL countdown ticker between polls
   useEffect(() => {
@@ -236,7 +316,7 @@ export function CachingDashboard() {
     [config, pushToast, refreshTelemetry]
   );
 
-  const handleToggleCache = async () => {
+  const handleToggleCache = useCallback(async () => {
     setBusyAction("toggle-cache");
     try {
       await handleUpdateConfig(
@@ -246,9 +326,9 @@ export function CachingDashboard() {
     } finally {
       setBusyAction(null);
     }
-  };
+  }, [config.cacheEnabled, handleUpdateConfig]);
 
-  const handleWarmCache = async () => {
+  const handleWarmCache = useCallback(async () => {
     setBusyAction("warm");
     try {
       const res = await api.warmCache();
@@ -267,9 +347,9 @@ export function CachingDashboard() {
     } finally {
       setBusyAction(null);
     }
-  };
+  }, [pushToast, refreshTelemetry]);
 
-  const handleFlushCache = async () => {
+  const handleFlushCache = useCallback(async () => {
     setBusyAction("flush");
     try {
       const res = await api.flushCache();
@@ -284,9 +364,9 @@ export function CachingDashboard() {
     } finally {
       setBusyAction(null);
     }
-  };
+  }, [pushToast, refreshTelemetry]);
 
-  const handleResetMetrics = async () => {
+  const handleResetMetrics = useCallback(async () => {
     setBusyAction("reset");
     try {
       await api.resetMetrics();
@@ -301,7 +381,53 @@ export function CachingDashboard() {
     } finally {
       setBusyAction(null);
     }
-  };
+  }, [pushToast, refreshTelemetry]);
+
+  const handleExportJson = useCallback(() => {
+    const snapshot = buildTelemetrySnapshot(config, metrics, keys);
+    const filename = downloadTelemetryJson(snapshot);
+    pushToast("success", "Telemetry JSON exported", filename);
+  }, [config, metrics, keys, pushToast]);
+
+  const handleCopyMarkdown = useCallback(async () => {
+    const snapshot = buildTelemetrySnapshot(config, metrics, keys);
+    const markdown = buildMarkdownReport(snapshot);
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(markdown);
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = markdown;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+      }
+      pushToast("success", "Markdown report copied", "Ready to paste");
+    } catch (err) {
+      pushToast(
+        "error",
+        "Clipboard copy failed",
+        err instanceof Error ? err.message : "Permission denied"
+      );
+    }
+  }, [config, metrics, keys, pushToast]);
+
+  const handlePollIntervalChange = useCallback(
+    (interval: PollIntervalOption) => {
+      setPollIntervalMs(interval);
+      pushToast(
+        interval === null ? "warning" : "info",
+        interval === null
+          ? "Telemetry polling paused"
+          : `Polling interval → ${interval / 1000}s`
+      );
+    },
+    [pushToast]
+  );
 
   const handleGetAll = async (bypassCache: boolean) => {
     setBusyAction(bypassCache ? "get-all-bypass" : "get-all");
@@ -546,6 +672,176 @@ export function CachingDashboard() {
     }
   };
 
+  const commands = useMemo<CommandItem[]>(() => {
+    const tabCommands: CommandItem[] = [
+      {
+        id: "tab-playground",
+        group: "Navigate",
+        title: "Playground",
+        subtitle: "Controls, presets, architecture & product catalog",
+        keywords: ["playground", "controls", "home", "catalog", "strategy"],
+        icon: LayoutDashboard,
+        shortcut: "1",
+        active: activeTab === "playground",
+        onSelect: () => setActiveTab("playground"),
+      },
+      {
+        id: "tab-inspector",
+        group: "Navigate",
+        title: "Redis Inspector",
+        subtitle: "Inspect live keys, TTL bars & command console",
+        keywords: ["redis", "inspector", "keys", "ttl", "console"],
+        icon: KeyRound,
+        shortcut: "2",
+        active: activeTab === "inspector",
+        onSelect: () => setActiveTab("inspector"),
+      },
+      {
+        id: "tab-experiments",
+        group: "Navigate",
+        title: "Failure & Benchmark Labs",
+        subtitle: "Stampede, penetration & latency benchmark simulators",
+        keywords: ["experiments", "failure", "benchmark", "stampede", "penetration"],
+        icon: FlaskConical,
+        shortcut: "3",
+        active: activeTab === "experiments",
+        onSelect: () => setActiveTab("experiments"),
+      },
+      {
+        id: "tab-learn",
+        group: "Navigate",
+        title: "Learn & Trivia",
+        subtitle: "Guided lab steps & interactive caching quiz",
+        keywords: ["learn", "trivia", "quiz", "guide", "docs"],
+        icon: GraduationCap,
+        shortcut: "4",
+        active: activeTab === "learn",
+        onSelect: () => setActiveTab("learn"),
+      },
+    ];
+
+    const actionCommands: CommandItem[] = [
+      {
+        id: "action-toggle-cache",
+        group: "Actions",
+        title: config.cacheEnabled
+          ? "Toggle Cache OFF (Bypass Mode)"
+          : "Toggle Cache ON",
+        subtitle: config.cacheEnabled
+          ? "Currently enabled — switch requests to bypass Redis"
+          : "Currently disabled — re-enable Redis caching",
+        keywords: ["toggle", "cache", "enable", "disable", "bypass", "on", "off"],
+        icon: Power,
+        disabled: !apiOnline || busyAction === "toggle-cache",
+        disabledLabel: !apiOnline ? "Offline" : undefined,
+        onSelect: () => {
+          void handleToggleCache();
+        },
+      },
+      {
+        id: "action-warm-cache",
+        group: "Actions",
+        title: "Warm Cache",
+        subtitle: "Preload product records into Redis",
+        keywords: ["warm", "preload", "populate", "redis"],
+        icon: Flame,
+        disabled: !apiOnline || busyAction === "warm",
+        disabledLabel: !apiOnline ? "Offline" : undefined,
+        onSelect: () => {
+          void handleWarmCache();
+        },
+      },
+      {
+        id: "action-flush-cache",
+        group: "Actions",
+        title: "Flush Cache",
+        subtitle: "Delete all cached keys from Redis",
+        keywords: ["flush", "clear", "delete", "purge", "redis"],
+        icon: Trash2,
+        disabled: !apiOnline || busyAction === "flush",
+        disabledLabel: !apiOnline ? "Offline" : undefined,
+        onSelect: () => {
+          void handleFlushCache();
+        },
+      },
+      {
+        id: "action-reset-metrics",
+        group: "Actions",
+        title: "Reset Metrics",
+        subtitle: "Zero out hit/miss counters and latency series",
+        keywords: ["reset", "metrics", "stats", "telemetry", "clear"],
+        icon: RotateCcw,
+        disabled: !apiOnline || busyAction === "reset",
+        disabledLabel: !apiOnline ? "Offline" : undefined,
+        onSelect: () => {
+          void handleResetMetrics();
+        },
+      },
+      {
+        id: "action-export-json",
+        group: "Actions",
+        title: "Export Telemetry JSON",
+        subtitle: "Download snapshot of metrics, config, keys & timestamp",
+        keywords: ["export", "download", "json", "snapshot", "telemetry", "report"],
+        icon: Download,
+        onSelect: handleExportJson,
+      },
+      {
+        id: "action-copy-markdown",
+        group: "Actions",
+        title: "Copy Markdown Report",
+        subtitle: "Copy formatted telemetry summary to clipboard",
+        keywords: ["copy", "markdown", "report", "summary", "clipboard", "export"],
+        icon: FileText,
+        onSelect: () => {
+          void handleCopyMarkdown();
+        },
+      },
+      {
+        id: "action-open-redisinsight",
+        group: "Actions",
+        title: "Open RedisInsight",
+        subtitle: REDIS_INSIGHT_URL,
+        keywords: ["redisinsight", "redis", "gui", "external", "5540", "open"],
+        icon: ExternalLink,
+        externalUrl: REDIS_INSIGHT_URL,
+        onSelect: () => {
+          window.open(REDIS_INSIGHT_URL, "_blank", "noopener,noreferrer");
+        },
+      },
+    ];
+
+    const presetCommands: CommandItem[] = SCENARIO_PRESETS.map((preset) => ({
+      id: `preset-${preset.id}`,
+      group: "Scenario Presets",
+      title: preset.name,
+      subtitle: preset.tags.join(" · "),
+      keywords: ["preset", "scenario", ...preset.tags, preset.description],
+      icon: PRESET_ICONS[preset.id] ?? Shield,
+      active: isPresetActive(config, preset),
+      disabled: !apiOnline || configSaving,
+      disabledLabel: !apiOnline ? "Offline" : undefined,
+      onSelect: () => {
+        void handleUpdateConfig(preset.config, `Preset → ${preset.name}`);
+      },
+    }));
+
+    return [...tabCommands, ...actionCommands, ...presetCommands];
+  }, [
+    activeTab,
+    apiOnline,
+    busyAction,
+    config,
+    configSaving,
+    handleCopyMarkdown,
+    handleExportJson,
+    handleFlushCache,
+    handleResetMetrics,
+    handleToggleCache,
+    handleUpdateConfig,
+    handleWarmCache,
+  ]);
+
   return (
     <div className="min-h-screen bg-[#090d16] text-slate-200 flex flex-col">
       <Header
@@ -553,6 +849,13 @@ export function CachingDashboard() {
         apiOnline={apiOnline}
         cacheEnabled={config.cacheEnabled}
         busyAction={busyAction}
+        pollIntervalMs={pollIntervalMs}
+        onPollIntervalChange={handlePollIntervalChange}
+        onOpenCommandPalette={() => setPaletteOpen(true)}
+        onExportJson={handleExportJson}
+        onCopyMarkdown={() => {
+          void handleCopyMarkdown();
+        }}
         onToggleCache={handleToggleCache}
         onWarmCache={handleWarmCache}
         onFlushCache={handleFlushCache}
@@ -572,7 +875,7 @@ export function CachingDashboard() {
           className="flex flex-wrap items-center gap-1.5 rounded-xl border border-slate-800/80 bg-slate-900/60 p-1.5"
           aria-label="Dashboard sections"
         >
-          {TABS.map(({ id, label, Icon }) => {
+          {TABS.map(({ id, label, Icon }, idx) => {
             const active = activeTab === id;
             return (
               <button
@@ -596,6 +899,15 @@ export function CachingDashboard() {
                     {keys.length}
                   </span>
                 ) : null}
+                <kbd
+                  className={`hidden sm:inline rounded border px-1 py-0.2 font-mono text-[9px] ${
+                    active
+                      ? "border-sky-500/30 bg-sky-500/10 text-sky-300/80"
+                      : "border-slate-700/70 bg-slate-950/60 text-slate-500"
+                  }`}
+                >
+                  {idx + 1}
+                </kbd>
               </button>
             );
           })}
@@ -681,6 +993,12 @@ export function CachingDashboard() {
           onUpdate={handleUpdateProduct}
         />
       ) : null}
+
+      <CommandPalette
+        open={paletteOpen}
+        commands={commands}
+        onClose={() => setPaletteOpen(false)}
+      />
 
       <ToastStack toasts={toasts} onDismiss={dismissToast} />
     </div>

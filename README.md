@@ -2,7 +2,23 @@
 
 A hands-on monorepo of **7 self-contained, interactive system design labs**. Every topic pairs real backing infrastructure (Docker/Podman) with a **Spring Boot `4.2.1`** backend (Java 21, Jackson 3, **Spring Cloud `2026.0.1`** BOM) and a **Next.js `16.5.3`** (React 19, Tailwind CSS 4) telemetry dashboard so you can observe real algorithms, trade-offs, failure modes, and live metrics rather than just reading diagrams.
 
-**Current Version:** `1.0.0` (see [`VERSION`](./VERSION) and [`CHANGELOG.md`](./CHANGELOG.md))
+**Current Version:** `1.1.0` (see [`VERSION`](./VERSION) and [`CHANGELOG.md`](./CHANGELOG.md)) · **CI:** [`.github/workflows/ci.yml`](./.github/workflows/ci.yml)
+
+---
+
+## Unified Cloud Portal (`apps/portal`)
+
+Want to explore all 7 labs immediately in the browser without starting Docker or Java? Run the unified **System Design Labs Portal** (`apps/portal`):
+
+```bash
+cd apps/portal
+pnpm install
+pnpm dev
+```
+
+Open **`http://localhost:3010`** for zero-backend interactive simulators across all 7 topics, an interactive Architecture Comparison Matrix, a `Ctrl+K` / `Cmd+K` Command Palette, a 21-question Quiz Arena, `localStorage` mastery progress (with JSON export/import), and an on-demand **Local Backend Connector** that probes `http://localhost:808X/api/v1/health` only when clicked.
+
+> **Automated CI:** [`.github/workflows/ci.yml`](./.github/workflows/ci.yml) runs `apps/portal` typechecking and production builds alongside Maven unit tests across all 7 Spring Boot `4.2.1` backends on every push and pull request.
 
 ---
 

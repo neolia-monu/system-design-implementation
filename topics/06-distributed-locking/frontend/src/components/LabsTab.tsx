@@ -7,6 +7,7 @@ import {
   FlaskConical,
   Loader2,
   Play,
+  RotateCcw,
   ShieldCheck,
   Users,
   WifiOff,
@@ -484,27 +485,48 @@ export function LabsTab({
                   <div className="mt-2 space-y-2">
                     <p className="text-xs text-slate-300">{res.verdict}</p>
                     <div className="grid grid-cols-3 gap-1.5 font-mono text-[10px]">
-                      {res.nodeResults.map((nr) => (
-                        <div
-                          key={nr.index}
-                          className={`rounded border px-2 py-1 ${
-                            nr.success
-                              ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-200"
-                              : nr.partitioned
-                                ? "border-amber-500/30 bg-amber-500/10 text-amber-200"
-                                : "border-rose-500/30 bg-rose-500/10 text-rose-200"
-                          }`}
-                        >
-                          <div className="font-semibold">{nr.name}</div>
-                          <div className="truncate opacity-80">
-                            {nr.partitioned
-                              ? "PARTITIONED"
-                              : nr.success
-                                ? "GRANTED"
-                                : "DENIED"}
+                      {res.nodeResults.map((nr, idx) => {
+                        const isRollback = nr.action === "ROLLBACK";
+                        return (
+                          <div
+                            key={`${nr.action}-${nr.index}-${idx}`}
+                            title={nr.detail}
+                            className={`rounded border px-2 py-1 ${
+                              isRollback
+                                ? nr.success
+                                  ? "border-dashed border-amber-500/40 bg-slate-900/80 text-slate-200"
+                                  : "border-dashed border-rose-500/45 bg-rose-950/30 text-rose-200"
+                                : nr.success
+                                  ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-200"
+                                  : nr.partitioned
+                                    ? "border-amber-500/30 bg-amber-500/10 text-amber-200"
+                                    : "border-rose-500/30 bg-rose-500/10 text-rose-200"
+                            }`}
+                          >
+                            <div className="font-semibold">{nr.name}</div>
+                            {isRollback ? (
+                              <span
+                                className={`mt-0.5 inline-flex items-center gap-1 rounded border px-1.5 py-px text-[9px] font-semibold tracking-wide ${
+                                  nr.success
+                                    ? "border-amber-400/40 bg-amber-500/15 text-amber-300"
+                                    : "border-rose-400/40 bg-rose-500/20 text-rose-300"
+                                }`}
+                              >
+                                <RotateCcw className="h-2.5 w-2.5 shrink-0" />
+                                {nr.success ? "ROLLED BACK" : "ROLLBACK FAIL"}
+                              </span>
+                            ) : (
+                              <div className="truncate opacity-80">
+                                {nr.partitioned
+                                  ? "PARTITIONED"
+                                  : nr.success
+                                    ? "GRANTED"
+                                    : "DENIED"}
+                              </div>
+                            )}
                           </div>
-                        </div>
-                      ))}
+                        );
+                      })}
                     </div>
                   </div>
                 )}

@@ -1,4 +1,91 @@
-import type { CacheStatus, CacheStrategy, EvictionPolicy } from "./types";
+import type {
+  CacheConfig,
+  CacheStatus,
+  CacheStrategy,
+  EvictionPolicy,
+} from "./types";
+
+export const REDIS_INSIGHT_URL = "http://localhost:5540";
+
+export interface ScenarioPreset {
+  id: string;
+  name: string;
+  description: string;
+  tags: string[];
+  config: Partial<CacheConfig>;
+  accent: "sky" | "cyan" | "teal" | "violet";
+}
+
+export const SCENARIO_PRESETS: ScenarioPreset[] = [
+  {
+    id: "high-read-ecommerce",
+    name: "High-Read E-Commerce",
+    description: "Balanced lazy-loading read cache with moderate DB latency.",
+    tags: ["CACHE_ASIDE", "TTL 60s", "DB 250ms", "allkeys-lru"],
+    config: {
+      strategy: "CACHE_ASIDE",
+      ttlSeconds: 60,
+      simulatedDbLatencyMs: 250,
+      evictionPolicy: "allkeys-lru",
+      stampedeProtection: false,
+      nullCachingEnabled: false,
+    },
+    accent: "sky",
+  },
+  {
+    id: "write-heavy-inventory",
+    name: "Write-Heavy Inventory",
+    description: "Fast async Redis writes flushed to Postgres in batches.",
+    tags: ["WRITE_BEHIND", "TTL 45s", "DB 300ms", "WB 1500ms", "allkeys-lru"],
+    config: {
+      strategy: "WRITE_BEHIND",
+      ttlSeconds: 45,
+      simulatedDbLatencyMs: 300,
+      writeBehindDelayMs: 1500,
+      evictionPolicy: "allkeys-lru",
+    },
+    accent: "cyan",
+  },
+  {
+    id: "thundering-herd-shield",
+    name: "Thundering Herd Shield",
+    description: "Short TTL under high latency guarded by mutex coalescing.",
+    tags: ["CACHE_ASIDE", "TTL 15s", "DB 400ms", "Stampede ON"],
+    config: {
+      strategy: "CACHE_ASIDE",
+      ttlSeconds: 15,
+      simulatedDbLatencyMs: 400,
+      stampedeProtection: true,
+      nullCachingEnabled: false,
+    },
+    accent: "teal",
+  },
+  {
+    id: "penetration-guard",
+    name: "Penetration Guard",
+    description: "Loader-managed reads shielded with negative/null caching.",
+    tags: ["READ_THROUGH", "TTL 30s", "DB 250ms", "Null ON"],
+    config: {
+      strategy: "READ_THROUGH",
+      ttlSeconds: 30,
+      simulatedDbLatencyMs: 250,
+      nullCachingEnabled: true,
+      stampedeProtection: false,
+    },
+    accent: "violet",
+  },
+];
+
+export function isPresetActive(
+  config: CacheConfig,
+  preset: ScenarioPreset
+): boolean {
+  const entries = Object.entries(preset.config) as [
+    keyof CacheConfig,
+    CacheConfig[keyof CacheConfig],
+  ][];
+  return entries.every(([key, value]) => config[key] === value);
+}
 
 export interface StrategyMeta {
   id: CacheStrategy;
