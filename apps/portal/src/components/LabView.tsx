@@ -63,8 +63,11 @@ export function LabView({
               >
                 LAB {topic.num}
               </span>
+              <span className="rounded border border-slate-800 bg-[#060911] px-2 py-0.5 font-mono text-[10px] text-sky-300/90">
+                Cloud Simulator
+              </span>
               <span className="font-mono text-[11px] text-slate-500">
-                {topic.springTech} · API :{topic.apiPort} · UI :{topic.uiPort}
+                {topic.springTech}
               </span>
             </div>
             <h1 className="mt-2 text-2xl font-bold text-white">{topic.title}</h1>

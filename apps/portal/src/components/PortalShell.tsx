@@ -5,6 +5,7 @@ import {
   Brain,
   CheckCircle2,
   Command,
+  Github,
   LayoutGrid,
   Menu,
   PanelLeftClose,
@@ -95,7 +96,7 @@ export function PortalShell() {
           {!collapsed && (
             <div className="min-w-0">
               <div className="truncate text-sm font-bold text-white">System Design Labs</div>
-              <div className="truncate font-mono text-[10px] text-slate-500">v1.0.0 · 7 Studios</div>
+              <div className="truncate font-mono text-[10px] text-slate-500">v1.1.1 · 7 Studios</div>
             </div>
           )}
         </button>
@@ -273,6 +274,18 @@ export function PortalShell() {
               <span className="text-slate-400">Mastery</span>
               <span className="font-bold text-emerald-400 tabular-nums">{masteryPct}%</span>
             </div>
+
+            <a
+              href="https://github.com/neolia-monu/system-design-implementation"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Open GitHub repository"
+              title="GitHub repository"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-800 bg-[#0d1322] px-2.5 py-1.5 text-xs text-slate-300 transition-colors hover:border-sky-500/45 hover:text-white"
+            >
+              <Github className="h-3.5 w-3.5" />
+              <span className="hidden md:inline">GitHub</span>
+            </a>
           </div>
         </header>
 

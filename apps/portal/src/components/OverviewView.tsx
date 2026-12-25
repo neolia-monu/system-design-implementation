@@ -230,8 +230,8 @@ export function OverviewView({
                       >
                         {topic.num}
                       </span>
-                      <span className="font-mono text-[11px] text-slate-500 tabular-nums">
-                        :{topic.apiPort} / :{topic.uiPort}
+                      <span className="rounded border border-slate-800 bg-[#060911] px-1.5 py-0.5 font-mono text-[10px] text-slate-400">
+                        Cloud Simulator
                       </span>
                     </button>
                     <button

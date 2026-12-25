@@ -128,7 +128,7 @@ export function ArchitectureMatrix({
               <th className="px-2.5 py-2.5 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
                 Spring Tech
               </th>
-              <th className="px-2.5 py-2.5">{sortHeader("Ports", "apiPort")}</th>
+              <th className="px-2.5 py-2.5">{sortHeader("Local Ports", "apiPort")}</th>
               <th className="px-3 py-2.5 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
                 Failure Modes
               </th>

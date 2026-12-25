@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.1] - 2026-12-25
+
+### Fixed
+- **Portal Cloud Links & Backend Connector (`apps/portal`, #5)**:
+  - Removed hardcoded `http://localhost:300X` links from SSR/production HTML using runtime hostname detection (`isLocalHost` defaults to `false`).
+  - Added real **`Lab Source & Guide (GitHub)`** links per lab (`topics/<id>`) and a top-bar **GitHub** repo link in `PortalShell.tsx`.
+  - Added optional **Custom Backend URL** input (persisted per topic in `localStorage`) with explicit **`Probe Health`** button (`${base}/api/v1/health`).
+  - Moved copyable Docker / Spring Boot / Next.js setup commands into a collapsible **"Run Full Docker + Spring Boot Stack Locally"** drawer with a **Bash (`&&`) / PowerShell (`;`)** syntax toggle.
+  - Replaced bare `:8080 / :3000` badges on Overview cards and Lab headers with `Cloud Simulator` badges (`Local Ports` retained inside the Architecture Matrix) and updated the sidebar label to `v1.1.1 · 7 Studios`.
+
 ## [1.1.0] - 2026-12-25
 
 ### Added
