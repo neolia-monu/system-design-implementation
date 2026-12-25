@@ -2,13 +2,14 @@
 
 A hands-on monorepo of **7 self-contained, interactive system design labs**. Every topic pairs real backing infrastructure (Docker/Podman) with a **Spring Boot `4.2.1`** backend (Java 21, Jackson 3, **Spring Cloud `2026.0.1`** BOM) and a **Next.js `16.5.3`** (React 19, Tailwind CSS 4) telemetry dashboard so you can observe real algorithms, trade-offs, failure modes, and live metrics rather than just reading diagrams.
 
+**Live Portal:** [**https://system-design-implementation.vercel.app**](https://system-design-implementation.vercel.app) [![Live on Vercel](https://img.shields.io/badge/Live_Demo-Vercel-000000?logo=vercel&logoColor=white)](https://system-design-implementation.vercel.app)  
 **Current Version:** `1.1.0` (see [`VERSION`](./VERSION) and [`CHANGELOG.md`](./CHANGELOG.md)) · **CI:** [`.github/workflows/ci.yml`](./.github/workflows/ci.yml)
 
 ---
 
 ## Unified Cloud Portal (`apps/portal`)
 
-Want to explore all 7 labs immediately in the browser without starting Docker or Java? Run the unified **System Design Labs Portal** (`apps/portal`):
+Want to explore all 7 labs immediately in the browser without starting Docker or Java? Visit the live deployment at [**https://system-design-implementation.vercel.app**](https://system-design-implementation.vercel.app) or run the unified **System Design Labs Portal** (`apps/portal`) locally:
 
 ```bash
 cd apps/portal
